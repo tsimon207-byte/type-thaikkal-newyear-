@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy New Year 2027</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:radial-gradient(circle at top,#7a1f1f,#160404 70%);color:#fff;text-align:center;min-height:100vh}
+.wrap{max-width:560px;margin:auto;padding:28px 18px 90px}
+h1{font-family:Georgia,serif;font-size:46px;color:#ffd700;text-shadow:0 0 22px rgba(255,215,0,.65);margin:18px 0}
+.card{background:rgba(0,0,0,.42);border:2px solid #d4af37;border-radius:22px;padding:24px 18px;margin:20px 0;box-shadow:0 0 28px rgba(212,175,55,.35)}
+input,textarea{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:2px solid #d4af37;font-size:16px}
+button{background:linear-gradient(90deg,#b8860b,#ffd700,#b8860b);border:0;padding:14px 22px;border-radius:12px;font-weight:bold;font-size:17px;color:#201300;cursor:pointer}
+button:disabled{opacity:.4}
+#nameScreen,#journey{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at top,#5b1a1a,#120404 70%);padding:18px}
+#journey{display:none;z-index:9998}
+.panel{background:linear-gradient(160deg,#2b0d0d,#120404);border:2px solid #d4af37;border-radius:22px;padding:30px 22px;width:100%;max-width:390px;box-shadow:0 0 35px rgba(212,175,55,.55)}
+.panel h2{color:#ffd700;font-size:32px;margin:8px 0}
+.big{font-size:82px;cursor:pointer;margin:18px 0}
+.balloon{font-size:64px;cursor:pointer;margin:6px;display:inline-block}
+#scratchWrap{position:relative;width:300px;max-width:100%;height:150px;margin:18px auto;background:#fff8e1;color:#7a5200;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:bold;padding:15px}
+#scratch{position:absolute;inset:0;border-radius:16px;touch-action:none;width:100%;height:100%}
+#calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+#calendar div{padding:9px 0;border-radius:8px;background:rgba(255,255,255,.14)}
+#calendar .today{background:#ffd700;color:#000;font-weight:bold}
+.reply{background:rgba(255,255,255,.12);border-radius:14px;padding:12px;margin:10px 0;text-align:left}
+#shareBtn{position:fixed;right:16px;bottom:16px;z-index:9997;border-radius:30px}
+#musicBtn{position:fixed;left:16px;bottom:16px;z-index:9997;border-radius:30px}
+</style>
+</head>
+<body>
+<div id="nameScreen">
+  <div class="panel">
+    <div style="font-size:26px">✨ 🎆 ✨</div>
+    <h2>Welcome</h2>
+    <p>Please enter your name</p>
+    <input id="viewerName" placeholder="Your name">
+    <button onclick="enterSite()" style="width:100%">Enter 🎁</button>
+  </div>
+</div>
+<div id="journey"><div class="panel" id="jCard"></div></div>
+<div class="wrap">
+  <div style="font-size:34px">✨ 🎆 ✨</div>
+  <h1 id="mainWish">Happy New Year 2027!</h1>
+  <div class="card">
+    <p id="mainMsg" style="font-size:19px;line-height:1.6">Wishing you a year filled with peace, love, good health and beautiful moments. May every dream you carry find its way to you in 2027. ❤️</p>
+  </div>
+  <div class="card">
+    <h2 style="color:#ffd700">Countdown to 2027</h2>
+    <div id="countdown" style="font-size:22px;font-weight:bold">Loading...</div>
+    <h3>December 2026</h3>
+    <div id="calendar"></div>
+  </div>
+  <div class="card">
+    <h2 style="color:#ffd700">Leave a Reply 💌</h2>
+    <input id="rname" placeholder="Your name">
+    <textarea id="rmsg" rows="4" placeholder="Your message"></textarea>
+    <button onclick="sendReply()" style="width:100%">Send Message</button>
+    <p id="rstatus"></p>
+    <div id="replies"></div>
+  </div>
+</div>
+<button id="musicBtn" onclick="toggleMusic()">🎵 Music</button>
+<button id="shareBtn" onclick="shareNewOrder()">Share ✨</button>
+<audio id="music" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3"></audio>
+<script>
+const SUPABASE_URL='https://kjxffcssgxkqfrsyzhef.supabase.co';
+const SUPABASE_KEY='sb_publishable_jTdvrRAEjvJvQiWDeIEqCA_Jazj3Lsk';
+let jName='',jStages=[],jIndex=0,popCount=0,scratchCount=0;
+function clean(t){return t.replace(/[<>&"']/g,'')}
+function enterSite(){
+  let name=clean(document.getElementById('viewerName').value.trim());
+  if(!name){alert('Please enter your name');return;}
+  jName=name;
+  document.getElementById('nameScreen').style.display='none';
+  document.getElementById('mainWish').textContent='Happy New Year, '+name+'!';
+  document.getElementById('mainMsg').textContent=name+', wishing you a year filled with peace, love, good health and beautiful moments. May every dream you carry find its way to you in 2027. ❤️';
+  document.getElementById('rname').value=name;
+  document.getElementById('music').play().catch(()=>{});
+  let all=['gift','scratch','balloon','wish','envelope'];
+  let order=new URLSearchParams(location.search).get('order');
+  if(order && /^[1-5]{5}$/.test(order) && new Set(order).size==5){jStages=order.split('').map(n=>all[Number(n)-1]);}
+  else{jStages=[...all].sort(()=>Math.random()-.5);}
+  jIndex=0;
+  document.getElementById('journey').style.display='flex';
+  showStage();
+}
+function nextStage(){jIndex++;if(jIndex>=jStages.length)document.getElementById('journey').style.display='none';else showStage();}
+function showStage(){
+  popCount=0;scratchCount=0;
+  let s=jStages[jIndex],c=document.getElementById('jCard');
+  let p='<p>'+(jIndex+1)+' / 5 ✨</p>';
+  if(s=='gift')c.innerHTML=p+'<h2>A Gift For You, '+jName+'</h2><div class="big" onclick="this.textContent=\'🎉\';jMsg.innerHTML=\'Happy New Year, '+jName+'! ❤️\';jNext.disabled=false">🎁</div><p>Tap the gift</p><h3 id="jMsg"></h3><button id="jNext" disabled onclick="nextStage()">Next ➜</button>';
+  if(s=='scratch'){
+    c.innerHTML=p+'<h2>Scratch Your Luck</h2><div id="scratchWrap">✨ '+jName+', 2027 brings you success and happiness ✨<canvas id="scratch" width="300" height="150"></canvas></div><p>Scratch with your finger</p><button id="jNext" disabled onclick="nextStage()">Next ➜</button>';
+    let cv=document.getElementById('scratch'),x=cv.getContext('2d');
+    x.fillStyle='#c9a227';x.fillRect(0,0,300,150);
+    x.fillStyle='#201300';x.font='bold 20px Arial';x.textAlign='center';x.fillText('SCRATCH HERE',150,80);
+    let draw=e=>{let r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;x.globalCompositeOperation='destination-out';x.beginPath();x.arc((t.clientX-r.left)*300/r.width,(t.clientY-r.top)*150/r.height,24,0,7);x.fill();if(++scratchCount>18)document.getElementById('jNext').disabled=false};
+    cv.onpointermove=e=>{if(e.buttons)draw(e)};
+    cv.ontouchmove=e=>{e.preventDefault();draw(e)};
+  }
+  if(s=='balloon')c.innerHTML=p+'<h2>Pop 3 Balloons</h2><div><span class="balloon" onclick="popBalloon(this,\'❤️ Love\')">🎈</span><span class="balloon" onclick="popBalloon(this,\'💰 Prosperity\')">🎈</span><span class="balloon" onclick="popBalloon(this,\'🌿 Good Health\')">🎈</span></div><h3 id="jMsg"></h3><button id="jNext" disabled onclick="nextStage()">Next ➜</button>';
+  if(s=='wish')c.innerHTML=p+'<h2>Make a Wish, '+jName+'</h2><div id="wishStar" style="font-size:54px;height:75px">⭐</div><input id="wishText" placeholder="Type your 2027 wish"><button onclick="sendWish()">Send to Sky ✨</button><br><br><button id="jNext" disabled onclick="nextStage()">Next ➜</button>';
+  if(s=='envelope')c.innerHTML=p+'<h2>A Letter For You</h2><div class="big" onclick="this.textContent=\'💌\';jMsg.innerHTML=\'Dear '+jName+',<br><br>May 2027 fill your life with peace, love and beautiful moments.<br><br>Happy New Year! ❤️\';jNext.disabled=false">✉️</div><p>Tap the envelope</p><p id="jMsg"></p><button id="jNext" disabled onclick="nextStage()">Open My Wish ➜</button>';
+}
+function popBalloon(el,msg){if(el.textContent=='💥')return;el.textContent='💥';popCount++;document.getElementById('jMsg').innerHTML+=msg+'<br>';if(popCount==3)document.getElementById('jNext').disabled=false;}
+function sendWish(){if(!document.getElementById('wishText').value.trim()){alert('Type your wish');return;}let s=document.getElementById('wishStar');s.style.transition='1.2s';s.style.transform='translateY(-50px) scale(1.6)';s.textContent='🌟';document.getElementById('jNext').disabled=false;}
+async function shareNewOrder(){let order=[1,2,3,4,5].sort(()=>Math.random()-.5).join('');let link=location.origin+location.pathname+'?order='+order;if(navigator.share)await navigator.share({title:'Happy New Year',text:'A surprise New Year wish for you ✨',url:link});else{await navigator.clipboard.writeText(link);alert('New share link copied:\n'+link);}}
+function toggleMusic(){let m=document.getElementById('music');m.paused?m.play():m.pause();}
+setInterval(()=>{let diff=new Date('2027-01-01T00:00:00')-new Date();let el=document.getElementById('countdown');if(diff<=0){el.textContent='Happy New Year 2027! 🎉';return;}el.textContent=Math.floor(diff/86400000)+' days '+Math.floor(diff/3600000)%24+' hrs '+Math.floor(diff/60000)%60+' min '+Math.floor(diff/1000)%60+' sec';},1000);
+let cal=document.getElementById('calendar');
+['S','M','T','W','T','F','S'].forEach(x=>cal.innerHTML+='<div><b>'+x+'</b></div>');
+for(let i=0;i<2;i++)cal.innerHTML+='<div></div>';
+for(let d=1;d<=31;d++){let cls=(d==new Date().getDate()&&new Date().getMonth()==11)?'today':'';cal.innerHTML+='<div class="'+cls+'">'+d+'</div>';}
+async function sendReply(){
+  let name=document.getElementById('rname').value.trim();
+  let message=document.getElementById('rmsg').value.trim();
+  let status=document.getElementById('rstatus');
+  if(!message){status.textContent='Write a message first';return;}
+  status.textContent='Sending...';
+  try{
+    let res=await fetch(SUPABASE_URL+'/rest/v1/replies',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({name:name,message:message})});
+    status.textContent=res.ok?'Thank you! Your reply reached ❤️':'Failed code '+res.status;
+    if(res.ok){document.getElementById('rmsg').value='';loadReplies();}
+  }catch(e){status.textContent='Network error, try again';}
+}
+async function loadReplies(){
+  try{
+    let res=await fetch(SUPABASE_URL+'/rest/v1/replies?select=name,message&order=id.desc&limit=20',{headers:{'apikey':SUPABASE_KEY}});
+    if(!res.ok)return;
+    let data=await res.json();
+    document.getElementById('replies').innerHTML=data.map(r=>'<div class="reply"><b></b><br><span></span></div>').join('');
+    document.querySelectorAll('.reply').forEach((el,i)=>{el.querySelector('b').textContent=data[i].name||'Guest';el.querySelector('span').textContent=data[i].message;});
+  }catch(e){}
+}
+loadReplies();
+</script>
+</body>
+</html>
