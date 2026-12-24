@@ -32,20 +32,34 @@ h1.script{font-size:72px;line-height:.95;margin:18px 0 6px}
 .msg{color:#5b3434;line-height:1.55;font-size:19px}
 label{display:block;text-align:left;margin:22px 0 9px;color:#ffe9b0;font-size:20px}
 input,textarea{width:100%;padding:19px;border:0;border-radius:16px;font-size:17px;font-family:Arial;background:#fff;color:#333}
+.nameBig{font-family:'Great Vibes',cursive;font-size:58px;color:#ffe9b0;line-height:1.1;margin:8px 0}
 .confetti{position:fixed;top:-10px;width:9px;height:15px;z-index:99;animation:fall 3s linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
 #yt{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
 </style></head><body>
 
-<section id="s1" class="screen active">
+<section id="s0" class="screen active">
+<div style="font-size:44px">✨🎁✨</div>
+<p class="small" style="margin-top:30px">A SPECIAL WISH FOR</p>
+<h1 class="script">Your Name</h1>
+<p style="font-size:20px;line-height:1.5">Enter your name to open<br>your personal New Year surprise</p>
+<label>Recipient's Name</label>
+<input id="toName" placeholder="Enter your name" style="text-align:center;font-size:20px">
+<button class="btn" style="margin-top:26px" onclick="startWish()">Open My Surprise ✨</button>
+<p id="nameError" style="color:#ffe9b0"></p>
+<div class="dots" style="margin-top:auto">● ○ ○ ○ ○</div>
+</section>
+
+<section id="s1" class="screen">
 <div class="small">A LITTLE SURPRISE AWAITS YOU</div>
-<h1 class="script">Happy New<br>Year</h1>
+<div class="nameBig forName"></div>
+<h1 class="script" style="font-size:60px">Happy New Year</h1>
 <div class="year">2027</div>
 <div class="small" style="margin-top:18px">A SPECIAL GIFT FOR YOU</div>
 <div class="giftArea" onclick="openGift()"><div class="flatGift"><div class="flatBody"></div><div class="flatLid"></div><div class="flatRibbon"></div><div class="spark">✦</div></div></div>
 <button class="btn" onclick="openGift()">Tap to Open</button>
 <p class="sub">Tap the gift to reveal your surprise</p>
-<div class="dots">● ○ ○ ○</div>
+<div class="dots">○ ● ○ ○ ○</div>
 </section>
 
 <section id="s2" class="screen">
@@ -54,19 +68,21 @@ input,textarea{width:100%;padding:19px;border:0;border-radius:16px;font-size:17p
 <div class="card"><div>📅</div><h2>JANUARY</h2><div class="y">— 2027 —</div><div id="cal"></div><div class="pill">FRIDAY</div><p style="font-size:19px"><i>New Year • New Beginnings</i></p></div>
 <button class="btn" style="margin-top:auto" onclick="go(3)">Reveal Your Greeting ›</button>
 <p class="sub">January 1, 2027 • A brand new year begins</p>
-<div class="dots">○ ● ○ ○</div>
+<div class="dots">○ ○ ● ○ ○</div>
 </section>
 
 <section id="s3" class="screen">
 <div style="font-size:30px;letter-spacing:16px">🎆 ✨ 🎆</div>
 <p class="small">HAPPY NEW YEAR</p>
-<div class="card"><div class="script greet">Happy<br>New Year</div><div class="greetYear">2027</div>
-<p class="msg">May your year be filled<br>with health, happiness, success<br>and golden moments.</p>
+<div class="card">
+<p class="script" style="color:#a31616;font-size:42px;margin:0">Dear <span class="forName"></span>,</p>
+<div class="script greet">Happy<br>New Year</div><div class="greetYear">2027</div>
+<p class="msg"><span class="forName"></span>, may your year be filled<br>with health, happiness, success<br>and golden moments.</p>
 <p class="script" style="color:#a31616;font-size:36px">With warmest wishes</p>
 <div style="font-size:34px;text-align:right">🍂🟡🔴</div></div>
 <button class="btn" style="margin-top:auto" onclick="go(4)">Send a Private Reply ♡</button>
 <p class="sub">Share your wishes with someone special</p>
-<div class="dots">○ ○ ● ○</div>
+<div class="dots">○ ○ ○ ● ○</div>
 </section>
 
 <section id="s4" class="screen">
@@ -80,15 +96,22 @@ input,textarea{width:100%;padding:19px;border:0;border-radius:16px;font-size:17p
 <p id="status" style="font-size:18px"></p>
 <p class="sub">🔒 Your message is private<br>and only for Thaikkal.</p>
 <button class="btn" style="margin-top:20px" onclick="shareSite()">Share This Wish ✨</button>
-<div class="dots">○ ○ ○ ●</div>
+<div class="dots">○ ○ ○ ○ ●</div>
 </section>
 <div id="yt"></div>
 
 <script>
 const SUPABASE_URL='https://kjxffcssgxkqfrsyzhef.supabase.co';
 const SUPABASE_KEY='sb_publishable_jTdvrRAEjvJvQiWDeIEqCA_Jazj3Lsk';
-let songStarted=false;
+let songStarted=false, recipient='';
 function go(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');window.scrollTo(0,0);if(n==4)confetti();}
+function startWish(){
+recipient=document.getElementById('toName').value.trim();
+if(!recipient){document.getElementById('nameError').textContent='Please enter your name';return;}
+document.querySelectorAll('.forName').forEach(e=>e.textContent=recipient);
+document.getElementById('rname').value=recipient;
+startSong();confetti();go(1);
+}
 function startSong(){if(songStarted)return;songStarted=true;document.getElementById('yt').innerHTML='<iframe width="1" height="1" src="https://www.youtube-nocookie.com/embed/ES0S-BkMnXM?autoplay=1&loop=1&playlist=ES0S-BkMnXM&controls=0" allow="autoplay; encrypted-media" frameborder="0"></iframe>';}
 function openGift(){startSong();confetti();setTimeout(function(){go(2);},700);}
 function confetti(){for(let i=0;i<80;i++){let c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#ffd700','#f2c14e','#fff2b0','#d99a16'][i%4];c.style.animationDelay=(Math.random()*.6)+'s';document.body.appendChild(c);setTimeout(function(){c.remove();},3800);}}
@@ -97,6 +120,7 @@ let cal=document.getElementById('cal');
 for(let i=0;i<5;i++)cal.innerHTML+='<span></span>';
 for(let d=1;d<=31;d++)cal.innerHTML+='<span class="'+(d==1?'one':'')+'">'+d+'</span>';
 document.getElementById('rmsg').oninput=function(e){document.getElementById('count').textContent=e.target.value.length;};
+document.getElementById('toName').addEventListener('keydown',function(e){if(e.key==='Enter')startWish();});
 async function sendReply(){
 let name=document.getElementById('rname').value.trim(),message=document.getElementById('rmsg').value.trim(),status=document.getElementById('status');
 if(!name||!message){status.textContent='Please enter your name and message';return;}
@@ -108,6 +132,6 @@ status.textContent=res.ok?'Thank you! Your reply reached Thaikkal.':'Failed '+re
 if(res.ok){document.getElementById('rmsg').value='';document.getElementById('count').textContent=0;confetti();}
 }catch(e){status.textContent='Failed: '+e.message;}
 }
-async function shareSite(){if(navigator.share){await navigator.share({title:'Happy New Year 2027',text:'A little surprise awaits you ✨',url:location.href});}else{await navigator.clipboard.writeText(location.href);alert('Link copied');}}
+async function shareSite(){let url=location.origin+location.pathname;if(navigator.share){await navigator.share({title:'Happy New Year 2027',text:'A little surprise awaits you ✨',url:url});}else{await navigator.clipboard.writeText(url);alert('Link copied');}}
 </script>
 </body></html>
