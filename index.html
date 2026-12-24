@@ -1,171 +1,167 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy New Year 2027</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;color:#fff;text-align:center;font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 18%,#c40000,#7a0000 48%,#2b0000)}
-.screen{display:none;min-height:100svh;max-width:430px;margin:auto;padding:54px 26px 34px}
-.screen.active{display:flex;flex-direction:column}
-.small{letter-spacing:5px;font-size:14px;color:#ffe9b0}
-.script{font-family:'Great Vibes',cursive;font-weight:400;color:#ffe9b0}
-h1.script{font-size:72px;line-height:.95;margin:18px 0 6px}
-.year{font-family:'Playfair Display',serif;font-size:46px;color:#f2b63d;letter-spacing:6px}
-.btn{width:100%;border:0;background:linear-gradient(#ffe6a3,#f2c14e,#d99a16);color:#5d1600;padding:20px;border-radius:50px;font-size:21px;font-family:'Playfair Display',serif;font-weight:700;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.45)}
-.sub{font-size:19px;margin:20px 0 0}.dots{color:#e8c877;letter-spacing:10px;margin-top:18px;font-size:12px}
-.giftArea{flex:1;display:flex;align-items:center;justify-content:center;padding:38px 0 30px;cursor:pointer}
-.flatGift{position:relative;width:300px;max-width:86vw;height:215px;filter:drop-shadow(0 28px 24px rgba(0,0,0,.55));animation:float 2.6s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-8px)}}
-.flatBody{position:absolute;left:22px;right:22px;top:62px;bottom:0;background:linear-gradient(100deg,#d40000,#a80000 55%,#6d0000);border-radius:0 0 14px 14px}
-.flatLid{position:absolute;left:0;right:0;top:18px;height:62px;background:linear-gradient(#e80000,#b80000 70%,#7a0000);border-radius:14px;z-index:2}
-.flatRibbon{position:absolute;left:58%;top:18px;bottom:0;width:42px;background:linear-gradient(90deg,#b97d08,#ffe6a3 38%,#f2c14e 62%,#9a6a00);z-index:3}
-.spark{position:absolute;left:38%;top:-8px;z-index:4;color:#f2c14e;font-size:74px;line-height:1;text-shadow:0 0 18px rgba(255,210,90,.8)}
-.card{background:linear-gradient(160deg,#fffdf4,#f8ecd2,#ecd9ae);color:#7a1010;border:2px solid #c99a2e;border-radius:22px;padding:28px 20px;margin:22px 0;box-shadow:0 22px 45px rgba(0,0,0,.6)}
-.card h2{font-family:'Playfair Display',serif;letter-spacing:3px;font-size:38px;margin:4px 0;color:#8f1010}
-.card .y{color:#b8860b;font-size:27px;letter-spacing:5px}
-#cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px 4px;margin-top:18px;font-size:17px;color:#5b3434}
-#cal b{color:#9a6a00;font-size:11px}#cal span{padding:5px 0}
-#cal .one{background:radial-gradient(circle at 35% 30%,#ff7a66,#c40000 60%,#6d0000);color:#fff;border:2px solid #e8c877;border-radius:50%;font-weight:bold}
-.pill{display:inline-block;background:linear-gradient(#ffe9a8,#d99a16);color:#6b3d00;padding:4px 22px;border-radius:20px;letter-spacing:3px;font-size:12px;margin-top:16px}
-.greet{font-size:66px;line-height:.95;color:#a31616}
-.greetYear{font-family:'Playfair Display',serif;font-size:62px;color:#c99700}
-.msg{color:#5b3434;line-height:1.55;font-size:19px}
-label{display:block;text-align:left;margin:22px 0 9px;color:#ffe9b0;font-size:20px}
-input,textarea{width:100%;padding:19px;border:0;border-radius:16px;font-size:17px;font-family:Arial;background:#fff;color:#333}
-.nameBig{font-family:'Great Vibes',cursive;font-size:58px;color:#ffe9b0;line-height:1.1;margin:8px 0}
-.confetti{position:fixed;top:-10px;width:9px;height:15px;z-index:99;animation:fall 3s linear forwards}
-@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
-#yt{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
-.envelopeWrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
-.envelope{position:relative;width:330px;max-width:88vw;height:220px;background:linear-gradient(160deg,#fff6dc,#ecd9ae);border:2px solid #c99a2e;border-radius:16px;box-shadow:0 28px 45px rgba(0,0,0,.6);overflow:hidden;animation:float 2.6s ease-in-out infinite}
-.envelope:before{content:'';position:absolute;left:0;right:0;top:0;height:118px;background:linear-gradient(#e80000,#8f0000);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .8s;transform-origin:top;z-index:2}
-.envelope.open:before{transform:rotateX(180deg)}
-.seal{position:absolute;left:50%;top:92px;transform:translateX(-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe6a3,#d99a16 60%,#9a6a00);color:#6b0000;font-size:28px;display:flex;align-items:center;justify-content:center;z-index:3;box-shadow:0 6px 16px rgba(0,0,0,.4)}
-.envName{position:absolute;left:0;right:0;bottom:34px;color:#8f1010;font-family:'Great Vibes',cursive;font-size:42px;z-index:1}
-.envFor{position:absolute;left:0;right:0;bottom:88px;color:#9a6a00;letter-spacing:4px;font-size:12px;z-index:1}
-#greetCard{display:none;animation:rise .9s ease}
-@keyframes rise{from{opacity:0;transform:translateY(50px) scale(.96)}to{opacity:1;transform:none}}
-.lighthouse{width:320px;max-width:90vw;margin:0 auto;filter:drop-shadow(0 0 24px rgba(255,200,60,.65));overflow:visible}
-.beamGroup{transform-origin:150px 47px;animation:rotateBeam 4s ease-in-out infinite alternate}
-@keyframes rotateBeam{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
-</style></head><body>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif}
+body{background:#020617;color:#fff;overflow:hidden}
+.page{display:none;position:fixed;inset:0;padding:30px 22px;text-align:center;
+background:radial-gradient(circle at top,#1e293b,#020617 65%)}
+.page.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+h1{font-size:42px;color:#facc15;text-shadow:0 0 25px #ca8a04;margin-bottom:14px}
+h2{font-size:34px;color:#fde68a;margin-bottom:20px}
+p{font-size:20px;line-height:1.6;color:#fef3c7}
+input{width:100%;max-width:340px;padding:16px;margin:26px 0;border-radius:30px;
+border:2px solid #d4af37;background:#0f172a;color:#fff;font-size:19px;text-align:center;outline:none}
+button{padding:15px 46px;border:0;border-radius:30px;cursor:pointer;
+background:linear-gradient(45deg,#b8860b,#facc15,#fff2b0);
+color:#111;font-size:19px;font-weight:bold;box-shadow:0 0 25px #ca8a0455}
+#fireflyCanvas{width:100%;height:78vh;display:block}
+#typedText{min-height:120px;max-width:520px;font-size:23px}
+#typedText::after{content:"|";color:#facc15;animation:blink .7s infinite}
+@keyframes blink{50%{opacity:0}}
+.small{font-size:16px;opacity:.85;margin-top:18px}
+.star{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;
+animation:twinkle 1.6s infinite alternate}
+@keyframes twinkle{from{opacity:.2}to{opacity:1;box-shadow:0 0 12px #fff}}
+</style>
+</head>
+<body>
 
-<section id="s0" class="screen active" style="padding-top:22px">
-<svg class="lighthouse" viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#9a6a00"/><stop offset=".35" stop-color="#ffe6a3"/><stop offset=".6" stop-color="#f2c14e"/><stop offset="1" stop-color="#8a5d00"/></linearGradient>
-<linearGradient id="beamL" x1="1" x2="0"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
-<linearGradient id="beamR" x1="0" x2="1"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
-</defs>
-<g class="beamGroup">
-<polygon points="142,40 4,8 4,86 142,56" fill="url(#beamL)"/>
-<polygon points="158,40 296,8 296,86 158,56" fill="url(#beamR)"/>
-</g>
-<polygon points="150,4 168,30 132,30" fill="url(#gold)"/>
-<rect x="147" y="0" width="6" height="12" fill="#ffe6a3"/>
-<rect x="130" y="30" width="40" height="34" rx="4" fill="#fff3b0" stroke="#d99a16" stroke-width="5"/>
-<circle cx="150" cy="47" r="11" fill="#ffd700"/>
-<rect x="122" y="64" width="56" height="10" rx="3" fill="url(#gold)"/>
-<polygon points="132,74 168,74 176,198 124,198" fill="#fff8dc"/>
-<polygon points="130,96 170,96 172,122 128,122" fill="#c40000"/>
-<polygon points="126,146 174,146 176,172 124,172" fill="#c40000"/>
-<rect x="144" y="128" width="12" height="18" rx="6" fill="#6b3d00"/>
-<polygon points="108,198 192,198 206,214 94,214" fill="url(#gold)"/>
-</svg>
-<p class="small" style="margin-top:10px">A SPECIAL WISH FOR</p>
-<h1 class="script" style="font-size:56px;margin:8px 0 4px">Your Name</h1>
-<p style="font-size:19px;line-height:1.45;margin:6px 0">Enter your name to open<br>your personal New Year surprise</p>
-<label style="margin-top:12px">My name is..</label>
-<input id="toName" placeholder="Enter your name" style="text-align:center;font-size:20px">
-<button class="btn" style="margin-top:20px" onclick="startWish()">Open My Surprise ✨</button>
-<p id="nameError" style="color:#ffe9b0"></p>
-<div class="dots" style="margin-top:auto">● ○ ○ ○ ○</div>
+<!-- PAGE 1 -->
+<section id="page1" class="page active">
+  <h1>✨ Happy New Year ✨</h1>
+  <p>A special surprise is waiting for you</p>
+  <input id="nameInput" placeholder="Enter your name" maxlength="20">
+  <button onclick="enterSite()">Enter →</button>
 </section>
 
-<section id="s1" class="screen">
-<div class="small">A LITTLE SURPRISE AWAITS YOU</div>
-<div class="nameBig forName"></div>
-<h1 class="script" style="font-size:60px">Happy New Year</h1>
-<div class="year">2027</div>
-<div class="small" style="margin-top:18px">A SPECIAL GIFT FOR YOU</div>
-<div class="giftArea" onclick="openGift()"><div class="flatGift"><div class="flatBody"></div><div class="flatLid"></div><div class="flatRibbon"></div><div class="spark">✦</div></div></div>
-<button class="btn" onclick="openGift()">Tap to Open</button>
-<p class="sub">Tap the gift to reveal your surprise</p>
-<div class="dots">○ ● ○ ○ ○</div>
+<!-- PAGE 2 : FIREFLIES -->
+<section id="page2" class="page" style="padding:10px 0 24px;justify-content:flex-start">
+  <canvas id="fireflyCanvas"></canvas>
+  <button onclick="showDearPage()">Next →</button>
 </section>
 
-<section id="s2" class="screen">
-<h1 class="script" style="font-size:52px;margin-top:0">Happy New Year</h1>
-<div class="year" style="font-size:34px">2027</div>
-<div class="card"><h2>JANUARY</h2><div class="y">— 2027 —</div><div id="cal"></div><div class="pill">FRIDAY</div><p style="font-size:19px"><i>New Year • New Beginnings</i></p></div>
-<button class="btn" style="margin-top:auto" onclick="go(3)">Reveal Your Greeting ›</button>
-<p class="sub">January 1, 2027 • A brand new year begins</p>
-<div class="dots">○ ○ ● ○ ○</div>
+<!-- PAGE 3 : TYPEWRITER -->
+<section id="page3" class="page">
+  <p>✨ 2027 ✨</p>
+  <h2 id="dearName">Dear Friend,</h2>
+  <p id="typedText"></p>
+  <p class="small">With love and best wishes ❤️</p>
+  <br>
+  <button onclick="location.reload()">Replay ↻</button>
 </section>
-
-<section id="s3" class="screen">
-<p class="small">HAPPY NEW YEAR</p>
-<div id="envStage" class="envelopeWrap" onclick="openEnvelope()">
-<div class="envelope" id="envelope"><div class="seal">✦</div><div class="envFor">FOR</div><div class="envName forName"></div></div>
-<p class="sub" style="margin-top:34px">Tap the envelope to open<br>your greeting</p>
-</div>
-<div id="greetCard">
-<div class="card">
-<p class="script" style="color:#a31616;font-size:42px;margin:0">Dear <span class="forName"></span>,</p>
-<p class="msg" style="font-size:20px">Babu Simon &amp; Family wishes you a Happy New Year.</p>
-<div class="script greet">Happy<br>New Year</div><div class="greetYear">2027</div>
-<p class="msg"><span class="forName"></span>, may your year be filled<br>with health, happiness, success<br>and golden moments.</p>
-<p class="msg" style="margin-top:24px">With lots of love and warm regards,</p>
-<p class="script" style="color:#a31616;font-size:34px;line-height:1.25;margin:6px 0 0">Johan, Johanna, Jerusha,<br>Shanty &amp; Babu</p>
-</div>
-<button class="btn" onclick="go(4)">Send a Private Reply ♡</button>
-<p class="sub">Share your wishes with someone special</p>
-</div>
-<div class="dots">○ ○ ○ ● ○</div>
-</section>
-
-<section id="s4" class="screen">
-<div style="font-size:34px;color:#ffe9b0">✉</div>
-<h1 class="script" style="font-size:64px;margin-top:6px">Private Reply</h1>
-<p style="font-size:21px">Leave a heartfelt message</p>
-<label>Your Name</label><input id="rname" placeholder="Enter your name">
-<label>Your Message</label><textarea id="rmsg" rows="6" maxlength="1000" placeholder="Write your New Year wish..."></textarea>
-<div style="text-align:right;color:#ffe9b0;margin-top:6px"><span id="count">0</span> / 1000</div>
-<button class="btn" style="margin-top:20px" onclick="sendReply()">Send Message</button>
-<p id="status" style="font-size:18px"></p>
-<p class="sub">🔒 Your message is private<br>and only for Thaikkal.</p>
-<button class="btn" style="margin-top:20px" onclick="shareSite()">Share This Wish ✨</button>
-<div class="dots">○ ○ ○ ○ ●</div>
-</section>
-<div id="yt"></div>
 
 <script>
-const SUPABASE_URL='https://kjxffcssgxkqfrsyzhef.supabase.co';
-const SUPABASE_KEY='sb_publishable_jTdvrRAEjvJvQiWDeIEqCA_Jazj3Lsk';
-let songStarted=false, recipient='';
-function go(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');window.scrollTo(0,0);if(n==4)confetti();}
-function startWish(){recipient=document.getElementById('toName').value.trim();if(!recipient){document.getElementById('nameError').textContent='Please enter your name';return;}document.querySelectorAll('.forName').forEach(e=>e.textContent=recipient);document.getElementById('rname').value=recipient;startSong();confetti();go(1);}
-function startSong(){if(songStarted)return;songStarted=true;document.getElementById('yt').innerHTML='<iframe width="1" height="1" src="https://www.youtube-nocookie.com/embed/ES0S-BkMnXM?autoplay=1&loop=1&playlist=ES0S-BkMnXM&controls=0" allow="autoplay; encrypted-media" frameborder="0"></iframe>';}
-function openGift(){startSong();confetti();setTimeout(function(){go(2);},700);}
-function openEnvelope(){document.getElementById('envelope').classList.add('open');confetti();setTimeout(function(){document.getElementById('envStage').style.display='none';document.getElementById('greetCard').style.display='block';window.scrollTo(0,0);},850);}
-function confetti(){for(let i=0;i<80;i++){let c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#ffd700','#f2c14e','#fff2b0','#d99a16'][i%4];c.style.animationDelay=(Math.random()*.6)+'s';document.body.appendChild(c);setTimeout(function(){c.remove();},3800);}}
-let cal=document.getElementById('cal');
-['SUN','MON','TUE','WED','THU','FRI','SAT'].forEach(function(d){cal.innerHTML+='<b>'+d+'</b>';});
-for(let i=0;i<5;i++)cal.innerHTML+='<span></span>';
-for(let d=1;d<=31;d++)cal.innerHTML+='<span class="'+(d==1?'one':'')+'">'+d+'</span>';
-document.getElementById('rmsg').oninput=function(e){document.getElementById('count').textContent=e.target.value.length;};
-document.getElementById('toName').addEventListener('keydown',function(e){if(e.key==='Enter')startWish();});
-async function sendReply(){
-let name=document.getElementById('rname').value.trim(),message=document.getElementById('rmsg').value.trim(),status=document.getElementById('status');
-if(!name||!message){status.textContent='Please enter your name and message';return;}
-status.textContent='Sending...';
-try{
-let res=await fetch(SUPABASE_URL+'/rest/v1/replies',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({name:name,message:message})});
-let txt=await res.text();
-status.textContent=res.ok?'Thank you! Your reply reached Thaikkal.':'Failed '+res.status+' '+txt;
-if(res.ok){let img=new Image();img.src='https://ntfy.sh/thaikkal2027-babu-7k9x/publish?title='+encodeURIComponent('New Reply from '+name)+'&message='+encodeURIComponent(message);document.getElementById('rmsg').value='';document.getElementById('count').textContent=0;confetti();}
-}catch(e){status.textContent='Failed: '+e.message;}
+let visitorName = "Friend";
+let fireflyAnimation;
+let typingStarted = false;
+
+// background stars
+for(let i=0;i<90;i++){
+  const s=document.createElement("div");
+  s.className="star";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.animationDelay=Math.random()*2+"s";
+  document.body.appendChild(s);
 }
-async function shareSite(){let url=location.origin+location.pathname;if(navigator.share){await navigator.share({title:'Happy New Year 2027',text:'A little surprise awaits you ✨',url:url});}else{await navigator.clipboard.writeText(url);alert('Link copied');}}
+
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function enterSite(){
+  visitorName = document.getElementById("nameInput").value.trim() || "Friend";
+  showPage("page2");
+  startFireflies(visitorName);
+}
+
+function startFireflies(name){
+  const canvas=document.getElementById("fireflyCanvas");
+  const ctx=canvas.getContext("2d");
+  canvas.width=innerWidth;
+  canvas.height=innerHeight*0.78;
+
+  const temp=document.createElement("canvas");
+  temp.width=canvas.width;
+  temp.height=canvas.height;
+  const t=temp.getContext("2d");
+
+  let size=Math.min(130, canvas.width/Math.max(name.length,4)*1.45);
+  t.font=`bold ${size}px Georgia`;
+  t.textAlign="center";
+  t.textBaseline="middle";
+  t.fillStyle="#fff";
+  t.fillText(name,temp.width/2,temp.height/2);
+
+  const pixels=t.getImageData(0,0,temp.width,temp.height).data;
+  const flies=[];
+
+  for(let y=0;y<temp.height;y+=5){
+    for(let x=0;x<temp.width;x+=5){
+      if(pixels[(y*temp.width+x)*4+3]>128){
+        flies.push({
+          x:Math.random()*canvas.width,
+          y:Math.random()*canvas.height,
+          tx:x,ty:y,
+          r:Math.random()*2+1,
+          p:Math.random()*Math.PI*2
+        });
+      }
+    }
+  }
+
+  cancelAnimationFrame(fireflyAnimation);
+
+  function animate(time){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    flies.forEach(f=>{
+      f.x+=(f.tx-f.x)*0.035+Math.sin(time/500+f.p)*0.35;
+      f.y+=(f.ty-f.y)*0.035+Math.cos(time/600+f.p)*0.35;
+
+      const glow=0.55+Math.sin(time/300+f.p)*0.45;
+      ctx.beginPath();
+      ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,225,120,${glow})`;
+      ctx.shadowBlur=18;
+      ctx.shadowColor="#ffd700";
+      ctx.fill();
+    });
+    fireflyAnimation=requestAnimationFrame(animate);
+  }
+  animate(0);
+}
+
+function showDearPage(){
+  cancelAnimationFrame(fireflyAnimation);
+  showPage("page3");
+  document.getElementById("dearName").textContent=`Dear ${visitorName},`;
+  startTypewriter();
+}
+
+function startTypewriter(){
+  if(typingStarted) return;
+  typingStarted=true;
+
+  const text=`${visitorName}, may your year be filled with health, happiness, success and golden moments.`;
+  const box=document.getElementById("typedText");
+  let i=0;
+  box.textContent="";
+
+  const timer=setInterval(()=>{
+    box.textContent+=text[i];
+    i++;
+    if(i>=text.length) clearInterval(timer);
+  },55);
+}
+
+document.getElementById("nameInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter") enterSite();
+});
 </script>
-</body></html>
+</body>
+</html>
