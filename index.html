@@ -45,25 +45,34 @@ input,textarea{width:100%;padding:19px;border:0;border-radius:16px;font-size:17p
 .envFor{position:absolute;left:0;right:0;bottom:88px;color:#9a6a00;letter-spacing:4px;font-size:12px;z-index:1}
 #greetCard{display:none;animation:rise .9s ease}
 @keyframes rise{from{opacity:0;transform:translateY(50px) scale(.96)}to{opacity:1;transform:none}}
-.bigben{width:165px;margin:0 auto;filter:drop-shadow(0 0 22px rgba(255,200,60,.8))}
+.lighthouse{width:320px;max-width:90vw;margin:0 auto;filter:drop-shadow(0 0 24px rgba(255,200,60,.65));overflow:visible}
+.beamGroup{transform-origin:150px 47px;animation:rotateBeam 4s ease-in-out infinite alternate}
+@keyframes rotateBeam{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
 </style></head><body>
 
 <section id="s0" class="screen active" style="padding-top:22px">
-<svg class="bigben" viewBox="0 0 120 210" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#9a6a00"/><stop offset=".35" stop-color="#ffe6a3"/><stop offset=".6" stop-color="#f2c14e"/><stop offset="1" stop-color="#8a5d00"/></linearGradient></defs>
-<polygon points="60,4 69,36 51,36" fill="url(#gold)"/>
-<rect x="42" y="36" width="36" height="14" fill="url(#gold)"/>
-<polygon points="38,54 82,54 74,36 46,36" fill="url(#gold)"/>
-<rect x="40" y="54" width="40" height="48" fill="url(#gold)"/>
-<circle cx="60" cy="78" r="16" fill="#fff8dc" stroke="#8a5d00" stroke-width="3"/>
-<line x1="60" y1="78" x2="60" y2="66" stroke="#6b3d00" stroke-width="3" stroke-linecap="round"/>
-<line x1="60" y1="78" x2="69" y2="78" stroke="#6b3d00" stroke-width="3" stroke-linecap="round"/>
-<rect x="36" y="102" width="48" height="10" fill="url(#gold)"/>
-<rect x="42" y="112" width="36" height="90" fill="url(#gold)"/>
-<g fill="#6b0000" opacity=".75"><rect x="50" y="122" width="7" height="14" rx="3"/><rect x="63" y="122" width="7" height="14" rx="3"/><rect x="50" y="144" width="7" height="14" rx="3"/><rect x="63" y="144" width="7" height="14" rx="3"/><rect x="50" y="166" width="7" height="14" rx="3"/><rect x="63" y="166" width="7" height="14" rx="3"/></g>
-<rect x="34" y="202" width="52" height="8" fill="url(#gold)"/>
+<svg class="lighthouse" viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#9a6a00"/><stop offset=".35" stop-color="#ffe6a3"/><stop offset=".6" stop-color="#f2c14e"/><stop offset="1" stop-color="#8a5d00"/></linearGradient>
+<linearGradient id="beamL" x1="1" x2="0"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
+<linearGradient id="beamR" x1="0" x2="1"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
+</defs>
+<g class="beamGroup">
+<polygon points="142,40 4,8 4,86 142,56" fill="url(#beamL)"/>
+<polygon points="158,40 296,8 296,86 158,56" fill="url(#beamR)"/>
+</g>
+<polygon points="150,4 168,30 132,30" fill="url(#gold)"/>
+<rect x="147" y="0" width="6" height="12" fill="#ffe6a3"/>
+<rect x="130" y="30" width="40" height="34" rx="4" fill="#fff3b0" stroke="#d99a16" stroke-width="5"/>
+<circle cx="150" cy="47" r="11" fill="#ffd700"/>
+<rect x="122" y="64" width="56" height="10" rx="3" fill="url(#gold)"/>
+<polygon points="132,74 168,74 176,198 124,198" fill="#fff8dc"/>
+<polygon points="130,96 170,96 172,122 128,122" fill="#c40000"/>
+<polygon points="126,146 174,146 176,172 124,172" fill="#c40000"/>
+<rect x="144" y="128" width="12" height="18" rx="6" fill="#6b3d00"/>
+<polygon points="108,198 192,198 206,214 94,214" fill="url(#gold)"/>
 </svg>
-<p class="small" style="margin-top:12px">A SPECIAL WISH FOR</p>
+<p class="small" style="margin-top:10px">A SPECIAL WISH FOR</p>
 <h1 class="script" style="font-size:56px;margin:8px 0 4px">Your Name</h1>
 <p style="font-size:19px;line-height:1.45;margin:6px 0">Enter your name to open<br>your personal New Year surprise</p>
 <label style="margin-top:12px">My name is..</label>
