@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Replies</title>
+<style>body{margin:0;padding:24px;font-family:Georgia;background:radial-gradient(ellipse at 50% 0,#c40000,#2b0000);color:#fff;min-height:100vh}
+h1{color:#ffe9b0;text-align:center}.card{background:#fffdf4;color:#5b3434;border:2px solid #c99a2e;border-radius:18px;padding:18px;margin:16px auto;max-width:430px}
+.card b{color:#a31616;font-size:20px}.time{color:#999;font-size:13px;margin-top:10px}
+input,button{width:100%;max-width:430px;display:block;margin:14px auto;padding:18px;border:0;border-radius:50px;font-size:18px}
+button{background:linear-gradient(#ffe6a3,#d99a16);font-weight:bold;color:#5d1600}</style></head><body>
+<h1>💌 Private Replies</h1>
+<div id="lock"><input id="pass" type="password" placeholder="Enter password"><button onclick="unlock()">Open Inbox</button></div>
+<div id="list"></div>
+<script>
+const URL='https://kjxffcssgxkqfrsyzhef.supabase.co';
+const KEY='sb_publishable_jTdvrRAEjvJvQiWDeIEqCA_Jazj3Lsk';
+async function unlock(){
+if(document.getElementById('pass').value!=='thaikkal2027'){alert('Wrong password');return;}
+document.getElementById('lock').style.display='none';
+let r=await fetch(URL+'/rest/v1/replies?select=*&order=id.desc',{headers:{apikey:KEY}});
+let data=await r.json();
+document.getElementById('list').innerHTML=data.length?data.map(x=>'<div class="card"><b>'+x.name+'</b><p>'+x.message+'</p><div class="time">'+new Date(x.created_at).toLocaleString()+'</div></div>').join(''):'<p style="text-align:center">No replies yet</p>';
+}
+</script></body></html>
