@@ -45,16 +45,36 @@ input,textarea{width:100%;padding:19px;border:0;border-radius:16px;font-size:17p
 .envFor{position:absolute;left:0;right:0;bottom:88px;color:#9a6a00;letter-spacing:4px;font-size:12px;z-index:1}
 #greetCard{display:none;animation:rise .9s ease}
 @keyframes rise{from{opacity:0;transform:translateY(50px) scale(.96)}to{opacity:1;transform:none}}
+.bigben{width:150px;margin:2px auto 0;filter:drop-shadow(0 0 22px rgba(255,200,60,.75)) drop-shadow(0 18px 18px rgba(0,0,0,.5))}
 </style></head><body>
 
-<section id="s0" class="screen active">
-<div style="font-size:44px">✨<span style="display:inline-block;font-size:58px;filter:sepia(1) saturate(6) hue-rotate(8deg) brightness(1.15) drop-shadow(0 0 12px rgba(255,200,60,.9))">🕊️</span>✨</div>
-<p class="small" style="margin-top:30px">A SPECIAL WISH FOR</p>
-<h1 class="script">Your Name</h1>
-<p style="font-size:20px;line-height:1.5">Enter your name to open<br>your personal New Year surprise</p>
-<label>My name is..</label>
+<section id="s0" class="screen active" style="padding-top:26px">
+<svg class="bigben" viewBox="0 0 120 210" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#9a6a00"/><stop offset=".35" stop-color="#ffe6a3"/><stop offset=".6" stop-color="#f2c14e"/><stop offset="1" stop-color="#8a5d00"/></linearGradient></defs>
+<polygon points="60,2 68,34 52,34" fill="url(#gold)"/>
+<rect x="57" y="0" width="6" height="14" fill="#ffe6a3"/>
+<rect x="42" y="34" width="36" height="14" fill="url(#gold)"/>
+<polygon points="38,52 82,52 74,34 46,34" fill="url(#gold)"/>
+<rect x="40" y="52" width="40" height="48" fill="url(#gold)"/>
+<circle cx="60" cy="76" r="16" fill="#fff8dc" stroke="#8a5d00" stroke-width="3"/>
+<line x1="60" y1="76" x2="60" y2="64" stroke="#6b3d00" stroke-width="3" stroke-linecap="round"/>
+<line x1="60" y1="76" x2="69" y2="76" stroke="#6b3d00" stroke-width="3" stroke-linecap="round"/>
+<circle cx="60" cy="76" r="2.5" fill="#6b3d00"/>
+<rect x="36" y="100" width="48" height="10" fill="url(#gold)"/>
+<rect x="42" y="110" width="36" height="92" fill="url(#gold)"/>
+<g fill="#6b0000" opacity=".75">
+<rect x="50" y="120" width="7" height="14" rx="3"/><rect x="63" y="120" width="7" height="14" rx="3"/>
+<rect x="50" y="142" width="7" height="14" rx="3"/><rect x="63" y="142" width="7" height="14" rx="3"/>
+<rect x="50" y="164" width="7" height="14" rx="3"/><rect x="63" y="164" width="7" height="14" rx="3"/>
+</g>
+<rect x="34" y="202" width="52" height="8" fill="url(#gold)"/>
+</svg>
+<p class="small" style="margin-top:14px">A SPECIAL WISH FOR</p>
+<h1 class="script" style="font-size:58px;margin:10px 0 4px">Your Name</h1>
+<p style="font-size:19px;line-height:1.45;margin:8px 0">Enter your name to open<br>your personal New Year surprise</p>
+<label style="margin-top:14px">My name is..</label>
 <input id="toName" placeholder="Enter your name" style="text-align:center;font-size:20px">
-<button class="btn" style="margin-top:26px" onclick="startWish()">Open My Surprise ✨</button>
+<button class="btn" style="margin-top:22px" onclick="startWish()">Open My Surprise ✨</button>
 <p id="nameError" style="color:#ffe9b0"></p>
 <div class="dots" style="margin-top:auto">● ○ ○ ○ ○</div>
 </section>
@@ -146,7 +166,7 @@ try{
 let res=await fetch(SUPABASE_URL+'/rest/v1/replies',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({name:name,message:message})});
 let txt=await res.text();
 status.textContent=res.ok?'Thank you! Your reply reached Thaikkal.':'Failed '+res.status+' '+txt;
-if(res.ok){fetch('https://ntfy.sh/thaikkal2027-babu-7k9x',{method:'POST',headers:{'Title':'New Reply from '+name,'Tags':'envelope'},body:message});document.getElementById('rmsg').value='';document.getElementById('count').textContent=0;confetti();}
+if(res.ok){fetch('https://ntfy.sh/thaikkal2027-babu-7k9x',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:'✉ New Reply from '+name+'\n\n'+message});document.getElementById('rmsg').value='';document.getElementById('count').textContent=0;confetti();}
 }catch(e){status.textContent='Failed: '+e.message;}
 }
 async function shareSite(){let url=location.origin+location.pathname;if(navigator.share){await navigator.share({title:'Happy New Year 2027',text:'A little surprise awaits you ✨',url:url});}else{await navigator.clipboard.writeText(url);alert('Link copied');}}
