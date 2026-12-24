@@ -39,11 +39,11 @@ input,textarea{width:100%;padding:19px;border:0;border-radius:16px;font-size:17p
 </style></head><body>
 
 <section id="s0" class="screen active">
-<div style="font-size:44px">✨🎁✨</div>
+<div style="font-size:44px">✨<span style="display:inline-block;font-size:58px;filter:sepia(1) saturate(6) hue-rotate(8deg) brightness(1.15) drop-shadow(0 0 12px rgba(255,200,60,.9))">🕊️</span>✨</div>
 <p class="small" style="margin-top:30px">A SPECIAL WISH FOR</p>
 <h1 class="script">Your Name</h1>
 <p style="font-size:20px;line-height:1.5">Enter your name to open<br>your personal New Year surprise</p>
-<label>Recipient's Name</label>
+<label>My name is..</label>
 <input id="toName" placeholder="Enter your name" style="text-align:center;font-size:20px">
 <button class="btn" style="margin-top:26px" onclick="startWish()">Open My Surprise ✨</button>
 <p id="nameError" style="color:#ffe9b0"></p>
@@ -65,21 +65,22 @@ input,textarea{width:100%;padding:19px;border:0;border-radius:16px;font-size:17p
 <section id="s2" class="screen">
 <h1 class="script" style="font-size:52px;margin-top:0">Happy New Year</h1>
 <div class="year" style="font-size:34px">2027</div>
-<div class="card"><div>📅</div><h2>JANUARY</h2><div class="y">— 2027 —</div><div id="cal"></div><div class="pill">FRIDAY</div><p style="font-size:19px"><i>New Year • New Beginnings</i></p></div>
+<div class="card"><h2>JANUARY</h2><div class="y">— 2027 —</div><div id="cal"></div><div class="pill">FRIDAY</div><p style="font-size:19px"><i>New Year • New Beginnings</i></p></div>
 <button class="btn" style="margin-top:auto" onclick="go(3)">Reveal Your Greeting ›</button>
 <p class="sub">January 1, 2027 • A brand new year begins</p>
 <div class="dots">○ ○ ● ○ ○</div>
 </section>
 
 <section id="s3" class="screen">
-<div style="font-size:30px;letter-spacing:16px">🎆 ✨ 🎆</div>
 <p class="small">HAPPY NEW YEAR</p>
 <div class="card">
 <p class="script" style="color:#a31616;font-size:42px;margin:0">Dear <span class="forName"></span>,</p>
+<p class="msg" style="font-size:20px">Babu Simon &amp; Family wishes you a Happy New Year.</p>
 <div class="script greet">Happy<br>New Year</div><div class="greetYear">2027</div>
 <p class="msg"><span class="forName"></span>, may your year be filled<br>with health, happiness, success<br>and golden moments.</p>
-<p class="script" style="color:#a31616;font-size:36px">With warmest wishes</p>
-<div style="font-size:34px;text-align:right">🍂🟡🔴</div></div>
+<p class="msg" style="margin-top:24px">With lots of love and warm regards,</p>
+<p class="script" style="color:#a31616;font-size:34px;line-height:1.25;margin:6px 0 0">Johan, Johanna, Jerusha,<br>Shanty &amp; Babu</p>
+</div>
 <button class="btn" style="margin-top:auto" onclick="go(4)">Send a Private Reply ♡</button>
 <p class="sub">Share your wishes with someone special</p>
 <div class="dots">○ ○ ○ ● ○</div>
@@ -90,8 +91,8 @@ input,textarea{width:100%;padding:19px;border:0;border-radius:16px;font-size:17p
 <h1 class="script" style="font-size:64px;margin-top:6px">Private Reply</h1>
 <p style="font-size:21px">Leave a heartfelt message</p>
 <label>Your Name</label><input id="rname" placeholder="Enter your name">
-<label>Your Message</label><textarea id="rmsg" rows="6" maxlength="200" placeholder="Write your New Year wish..."></textarea>
-<div style="text-align:right;color:#ffe9b0;margin-top:6px"><span id="count">0</span> / 200</div>
+<label>Your Message</label><textarea id="rmsg" rows="6" maxlength="1000" placeholder="Write your New Year wish..."></textarea>
+<div style="text-align:right;color:#ffe9b0;margin-top:6px"><span id="count">0</span> / 1000</div>
 <button class="btn" style="margin-top:20px" onclick="sendReply()">Send Message</button>
 <p id="status" style="font-size:18px"></p>
 <p class="sub">🔒 Your message is private<br>and only for Thaikkal.</p>
