@@ -45,36 +45,30 @@ input,textarea{width:100%;padding:19px;border:0;border-radius:16px;font-size:17p
 .envFor{position:absolute;left:0;right:0;bottom:88px;color:#9a6a00;letter-spacing:4px;font-size:12px;z-index:1}
 #greetCard{display:none;animation:rise .9s ease}
 @keyframes rise{from{opacity:0;transform:translateY(50px) scale(.96)}to{opacity:1;transform:none}}
-.bigben{width:150px;margin:2px auto 0;filter:drop-shadow(0 0 22px rgba(255,200,60,.75)) drop-shadow(0 18px 18px rgba(0,0,0,.5))}
+.bigben{width:165px;margin:0 auto;filter:drop-shadow(0 0 22px rgba(255,200,60,.8))}
 </style></head><body>
 
-<section id="s0" class="screen active" style="padding-top:26px">
+<section id="s0" class="screen active" style="padding-top:22px">
 <svg class="bigben" viewBox="0 0 120 210" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#9a6a00"/><stop offset=".35" stop-color="#ffe6a3"/><stop offset=".6" stop-color="#f2c14e"/><stop offset="1" stop-color="#8a5d00"/></linearGradient></defs>
-<polygon points="60,2 68,34 52,34" fill="url(#gold)"/>
-<rect x="57" y="0" width="6" height="14" fill="#ffe6a3"/>
-<rect x="42" y="34" width="36" height="14" fill="url(#gold)"/>
-<polygon points="38,52 82,52 74,34 46,34" fill="url(#gold)"/>
-<rect x="40" y="52" width="40" height="48" fill="url(#gold)"/>
-<circle cx="60" cy="76" r="16" fill="#fff8dc" stroke="#8a5d00" stroke-width="3"/>
-<line x1="60" y1="76" x2="60" y2="64" stroke="#6b3d00" stroke-width="3" stroke-linecap="round"/>
-<line x1="60" y1="76" x2="69" y2="76" stroke="#6b3d00" stroke-width="3" stroke-linecap="round"/>
-<circle cx="60" cy="76" r="2.5" fill="#6b3d00"/>
-<rect x="36" y="100" width="48" height="10" fill="url(#gold)"/>
-<rect x="42" y="110" width="36" height="92" fill="url(#gold)"/>
-<g fill="#6b0000" opacity=".75">
-<rect x="50" y="120" width="7" height="14" rx="3"/><rect x="63" y="120" width="7" height="14" rx="3"/>
-<rect x="50" y="142" width="7" height="14" rx="3"/><rect x="63" y="142" width="7" height="14" rx="3"/>
-<rect x="50" y="164" width="7" height="14" rx="3"/><rect x="63" y="164" width="7" height="14" rx="3"/>
-</g>
+<polygon points="60,4 69,36 51,36" fill="url(#gold)"/>
+<rect x="42" y="36" width="36" height="14" fill="url(#gold)"/>
+<polygon points="38,54 82,54 74,36 46,36" fill="url(#gold)"/>
+<rect x="40" y="54" width="40" height="48" fill="url(#gold)"/>
+<circle cx="60" cy="78" r="16" fill="#fff8dc" stroke="#8a5d00" stroke-width="3"/>
+<line x1="60" y1="78" x2="60" y2="66" stroke="#6b3d00" stroke-width="3" stroke-linecap="round"/>
+<line x1="60" y1="78" x2="69" y2="78" stroke="#6b3d00" stroke-width="3" stroke-linecap="round"/>
+<rect x="36" y="102" width="48" height="10" fill="url(#gold)"/>
+<rect x="42" y="112" width="36" height="90" fill="url(#gold)"/>
+<g fill="#6b0000" opacity=".75"><rect x="50" y="122" width="7" height="14" rx="3"/><rect x="63" y="122" width="7" height="14" rx="3"/><rect x="50" y="144" width="7" height="14" rx="3"/><rect x="63" y="144" width="7" height="14" rx="3"/><rect x="50" y="166" width="7" height="14" rx="3"/><rect x="63" y="166" width="7" height="14" rx="3"/></g>
 <rect x="34" y="202" width="52" height="8" fill="url(#gold)"/>
 </svg>
-<p class="small" style="margin-top:14px">A SPECIAL WISH FOR</p>
-<h1 class="script" style="font-size:58px;margin:10px 0 4px">Your Name</h1>
-<p style="font-size:19px;line-height:1.45;margin:8px 0">Enter your name to open<br>your personal New Year surprise</p>
-<label style="margin-top:14px">My name is..</label>
+<p class="small" style="margin-top:12px">A SPECIAL WISH FOR</p>
+<h1 class="script" style="font-size:56px;margin:8px 0 4px">Your Name</h1>
+<p style="font-size:19px;line-height:1.45;margin:6px 0">Enter your name to open<br>your personal New Year surprise</p>
+<label style="margin-top:12px">My name is..</label>
 <input id="toName" placeholder="Enter your name" style="text-align:center;font-size:20px">
-<button class="btn" style="margin-top:22px" onclick="startWish()">Open My Surprise ✨</button>
+<button class="btn" style="margin-top:20px" onclick="startWish()">Open My Surprise ✨</button>
 <p id="nameError" style="color:#ffe9b0"></p>
 <div class="dots" style="margin-top:auto">● ○ ○ ○ ○</div>
 </section>
@@ -141,13 +135,7 @@ const SUPABASE_URL='https://kjxffcssgxkqfrsyzhef.supabase.co';
 const SUPABASE_KEY='sb_publishable_jTdvrRAEjvJvQiWDeIEqCA_Jazj3Lsk';
 let songStarted=false, recipient='';
 function go(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');window.scrollTo(0,0);if(n==4)confetti();}
-function startWish(){
-recipient=document.getElementById('toName').value.trim();
-if(!recipient){document.getElementById('nameError').textContent='Please enter your name';return;}
-document.querySelectorAll('.forName').forEach(e=>e.textContent=recipient);
-document.getElementById('rname').value=recipient;
-startSong();confetti();go(1);
-}
+function startWish(){recipient=document.getElementById('toName').value.trim();if(!recipient){document.getElementById('nameError').textContent='Please enter your name';return;}document.querySelectorAll('.forName').forEach(e=>e.textContent=recipient);document.getElementById('rname').value=recipient;startSong();confetti();go(1);}
 function startSong(){if(songStarted)return;songStarted=true;document.getElementById('yt').innerHTML='<iframe width="1" height="1" src="https://www.youtube-nocookie.com/embed/ES0S-BkMnXM?autoplay=1&loop=1&playlist=ES0S-BkMnXM&controls=0" allow="autoplay; encrypted-media" frameborder="0"></iframe>';}
 function openGift(){startSong();confetti();setTimeout(function(){go(2);},700);}
 function openEnvelope(){document.getElementById('envelope').classList.add('open');confetti();setTimeout(function(){document.getElementById('envStage').style.display='none';document.getElementById('greetCard').style.display='block';window.scrollTo(0,0);},850);}
