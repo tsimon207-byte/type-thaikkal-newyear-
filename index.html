@@ -48,9 +48,6 @@ input,textarea{width:100%;padding:19px;border:0;border-radius:16px;font-size:17p
 .lighthouse{width:320px;max-width:90vw;margin:0 auto;filter:drop-shadow(0 0 24px rgba(255,200,60,.65));overflow:visible}
 .beamGroup{transform-origin:150px 47px;animation:rotateBeam 4s ease-in-out infinite alternate}
 @keyframes rotateBeam{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
-#sF{max-width:none;padding:34px 0 30px;background:radial-gradient(ellipse at 50% 35%,#3d0000,#160000 75%)}
-#fireflyCanvas{width:100%;height:68svh;display:block}
-#sF .btn{width:min(378px,88vw);margin:10px auto 0}
 #typedText{min-height:92px}
 #typedText::after{content:'|';color:#c99700;animation:blink .7s infinite}
 @keyframes blink{50%{opacity:0}}
@@ -85,14 +82,7 @@ input,textarea{width:100%;padding:19px;border:0;border-radius:16px;font-size:17p
 <input id="toName" placeholder="Enter your name" style="text-align:center;font-size:20px">
 <button class="btn" style="margin-top:20px" onclick="startWish()">Open My Surprise ✨</button>
 <p id="nameError" style="color:#ffe9b0"></p>
-<div class="dots" style="margin-top:auto">● ○ ○ ○ ○ ○</div>
-</section>
-
-<section id="sF" class="screen">
-<div class="small">✨ THE FIREFLIES KNOW YOUR NAME ✨</div>
-<canvas id="fireflyCanvas"></canvas>
-<button class="btn" onclick="closeFireflies()">Next ›</button>
-<div class="dots">○ ● ○ ○ ○ ○</div>
+<div class="dots" style="margin-top:auto">● ○ ○ ○ ○</div>
 </section>
 
 <section id="s1" class="screen">
@@ -104,7 +94,7 @@ input,textarea{width:100%;padding:19px;border:0;border-radius:16px;font-size:17p
 <div class="giftArea" onclick="openGift()"><div class="flatGift"><div class="flatBody"></div><div class="flatLid"></div><div class="flatRibbon"></div><div class="spark">✦</div></div></div>
 <button class="btn" onclick="openGift()">Tap to Open</button>
 <p class="sub">Tap the gift to reveal your surprise</p>
-<div class="dots">○ ○ ● ○ ○ ○</div>
+<div class="dots">○ ● ○ ○ ○</div>
 </section>
 
 <section id="s2" class="screen">
@@ -113,7 +103,7 @@ input,textarea{width:100%;padding:19px;border:0;border-radius:16px;font-size:17p
 <div class="card"><h2>JANUARY</h2><div class="y">— 2027 —</div><div id="cal"></div><div class="pill">FRIDAY</div><p style="font-size:19px"><i>New Year • New Beginnings</i></p></div>
 <button class="btn" style="margin-top:auto" onclick="go(3)">Reveal Your Greeting ›</button>
 <p class="sub">January 1, 2027 • A brand new year begins</p>
-<div class="dots">○ ○ ○ ● ○ ○</div>
+<div class="dots">○ ○ ● ○ ○</div>
 </section>
 
 <section id="s3" class="screen">
@@ -134,7 +124,7 @@ input,textarea{width:100%;padding:19px;border:0;border-radius:16px;font-size:17p
 <button class="btn" onclick="go(4)">Send a Private Reply ♡</button>
 <p class="sub">Share your wishes with someone special</p>
 </div>
-<div class="dots">○ ○ ○ ○ ● ○</div>
+<div class="dots">○ ○ ○ ● ○</div>
 </section>
 
 <section id="s4" class="screen">
@@ -148,40 +138,16 @@ input,textarea{width:100%;padding:19px;border:0;border-radius:16px;font-size:17p
 <p id="status" style="font-size:18px"></p>
 <p class="sub">🔒 Your message is private<br>and only for Thaikkal.</p>
 <button class="btn" style="margin-top:20px" onclick="shareSite()">Share This Wish ✨</button>
-<div class="dots">○ ○ ○ ○ ○ ●</div>
+<div class="dots">○ ○ ○ ○ ●</div>
 </section>
 <div id="yt"></div>
 
 <script>
 const SUPABASE_URL='https://kjxffcssgxkqfrsyzhef.supabase.co';
 const SUPABASE_KEY='sb_publishable_jTdvrRAEjvJvQiWDeIEqCA_Jazj3Lsk';
-let songStarted=false, recipient='', fireflyAnimation, typingStarted=false;
+let songStarted=false, recipient='', typingStarted=false;
 function go(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');window.scrollTo(0,0);if(n==4)confetti();}
-function startWish(){recipient=document.getElementById('toName').value.trim();if(!recipient){document.getElementById('nameError').textContent='Please enter your name';return;}document.querySelectorAll('.forName').forEach(e=>e.textContent=recipient);document.getElementById('rname').value=recipient;startSong();confetti();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('sF').classList.add('active');window.scrollTo(0,0);startFireflies(recipient);}
-function startFireflies(name){
-const canvas=document.getElementById('fireflyCanvas'),ctx=canvas.getContext('2d');
-canvas.width=innerWidth;canvas.height=innerHeight*0.68;
-const temp=document.createElement('canvas');temp.width=canvas.width;temp.height=canvas.height;
-const t=temp.getContext('2d');
-let size=Math.min(130,canvas.width/Math.max(name.length,4)*1.45);
-t.font='bold '+size+'px Georgia';t.textAlign='center';t.textBaseline='middle';t.fillStyle='#fff';
-t.fillText(name,temp.width/2,temp.height/2);
-const pixels=t.getImageData(0,0,temp.width,temp.height).data,flies=[];
-for(let y=0;y<temp.height;y+=5){for(let x=0;x<temp.width;x+=5){
-if(pixels[(y*temp.width+x)*4+3]>128){flies.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,tx:x,ty:y,r:Math.random()*2+1,p:Math.random()*Math.PI*2});}}}
-cancelAnimationFrame(fireflyAnimation);
-function animate(time){
-ctx.clearRect(0,0,canvas.width,canvas.height);
-flies.forEach(function(f){
-f.x+=(f.tx-f.x)*0.035+Math.sin(time/500+f.p)*0.35;
-f.y+=(f.ty-f.y)*0.035+Math.cos(time/600+f.p)*0.35;
-const glow=0.55+Math.sin(time/300+f.p)*0.45;
-ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
-ctx.fillStyle='rgba(255,225,120,'+glow+')';ctx.shadowBlur=18;ctx.shadowColor='#ffd700';ctx.fill();});
-fireflyAnimation=requestAnimationFrame(animate);}
-animate(0);
-}
-function closeFireflies(){cancelAnimationFrame(fireflyAnimation);go(1);}
+function startWish(){recipient=document.getElementById('toName').value.trim();if(!recipient){document.getElementById('nameError').textContent='Please enter your name';return;}document.querySelectorAll('.forName').forEach(e=>e.textContent=recipient);document.getElementById('rname').value=recipient;startSong();confetti();go(1);}
 function startTypewriter(){
 if(typingStarted)return;typingStarted=true;
 const text=recipient+', may your year be filled with health, happiness, success and golden moments.';
