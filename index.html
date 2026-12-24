@@ -7,166 +7,67 @@
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;color:#fff;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;background:#2b0000;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;background:
-radial-gradient(circle at 15% 12%,rgba(255,205,80,.55) 0 2px,transparent 3px),
-radial-gradient(circle at 82% 18%,rgba(255,205,80,.6) 0 2px,transparent 3px),
-radial-gradient(circle at 70% 78%,rgba(255,180,50,.5) 0 2px,transparent 3px),
-radial-gradient(circle at 25% 86%,rgba(255,210,90,.5) 0 2px,transparent 3px),
-radial-gradient(ellipse at 50% -10%,#e02b2b,#7a0505 42%,#2b0000 78%);
-background-size:130px 130px,170px 170px,150px 150px,190px 190px,100% 100%;z-index:-2}
-body:after{content:"✦  ·  ✧  ·  ✦  ·  ✧";position:fixed;top:18px;left:0;right:0;color:rgba(255,215,120,.75);letter-spacing:28px;z-index:-1}
-.screen{display:none;min-height:100svh;max-width:430px;margin:auto;padding:34px 24px 28px;position:relative}
+body{margin:0;color:#fff;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;background:radial-gradient(ellipse at 50% 18%,#c40000,#7a0000 48%,#2b0000 100%);min-height:100svh;overflow-x:hidden}
+.screen{display:none;min-height:100svh;max-width:430px;margin:auto;padding:54px 26px 34px;position:relative}
 .screen.active{display:flex;flex-direction:column;animation:fade .7s}
 @keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1}}
-.script{font-family:'Great Vibes',cursive;font-weight:400;color:#ffe9b0;text-shadow:0 2px 18px rgba(255,190,60,.65)}
-h1.script{font-size:54px;line-height:1;margin:8px 0 0}
-.year{font-family:'Playfair Display',serif;font-size:38px;color:#f2c14e;letter-spacing:2px;line-height:1.1}
-.small{letter-spacing:4px;font-size:12px;color:#f7dc9a;font-family:'Playfair Display',serif}
-.orn{color:#e8c877;margin:12px 0;font-size:18px}
-.btn{margin-top:auto;width:100%;border:1px solid #ffe6a3;background:linear-gradient(180deg,#ffe9a8,#e9b93d 45%,#b97d08);color:#5d1600;padding:16px 18px;border-radius:40px;font-size:20px;font-family:'Playfair Display',serif;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.55),0 0 24px rgba(255,200,70,.45)}
-.btn.red{background:linear-gradient(180deg,#a31616,#6d0303);color:#ffe9b0}
-.sub{color:#f7dc9a;font-size:16px;margin:12px 0 4px}
-.dots{color:#e8c877;letter-spacing:10px;margin-top:16px;font-size:12px}
+.topSmall{letter-spacing:5px;font-size:14px;color:#ffe9b0;font-family:'Playfair Display',serif}
+.script{font-family:'Great Vibes',cursive;font-weight:400;color:#ffe9b0;text-shadow:0 4px 14px rgba(0,0,0,.45)}
+h1.script{font-size:72px;line-height:.95;margin:18px 0 6px}
+.year{font-family:'Playfair Display',serif;font-size:46px;color:#f2b63d;letter-spacing:6px;line-height:1.15}
+.special{letter-spacing:5px;font-size:14px;color:#ffe9b0;font-family:'Playfair Display',serif;margin-top:18px}
+.btn{width:100%;border:0;background:linear-gradient(180deg,#ffe6a3,#f2c14e 55%,#d99a16);color:#5d1600;padding:20px 18px;border-radius:50px;font-size:21px;font-family:'Playfair Display',serif;font-weight:700;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.sub{color:#fff;font-size:19px;margin:20px 0 0}
+.dots{color:#e8c877;letter-spacing:10px;margin-top:18px;font-size:12px}
 .card{position:relative;background:linear-gradient(160deg,#fffdf4,#f8ecd2 60%,#ecd9ae);color:#7a1010;border:2px solid #c99a2e;outline:1px solid #e8c877;outline-offset:-8px;border-radius:22px;padding:28px 20px;margin:22px 0;box-shadow:0 22px 45px rgba(0,0,0,.6)}
-.card:before{content:"❦";position:absolute;top:8px;left:14px;color:#c99a2e}
-.card:after{content:"❦";position:absolute;bottom:8px;right:14px;color:#c99a2e;transform:rotate(180deg)}
 .card h2{font-family:'Playfair Display',serif;letter-spacing:3px;font-size:38px;margin:4px 0 0;color:#8f1010}
 .card .y{color:#b8860b;font-size:27px;letter-spacing:5px;font-family:'Playfair Display',serif}
 #cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px 4px;margin-top:18px;font-size:17px;color:#5b3434}
-#cal b{color:#9a6a00;font-size:11px;letter-spacing:1px;font-family:'Playfair Display',serif}
+#cal b{color:#9a6a00;font-size:11px;font-family:'Playfair Display',serif}
 #cal span{padding:5px 0}
 #cal .one{background:radial-gradient(circle at 35% 30%,#ff7a66,#c40000 60%,#6d0000);color:#fff;border:2px solid #e8c877;border-radius:50%;font-weight:bold;box-shadow:0 0 18px #e8c877}
 .pill{display:inline-block;background:linear-gradient(#ffe9a8,#d99a16);color:#6b3d00;padding:4px 22px;border-radius:20px;letter-spacing:3px;font-size:12px;margin-top:16px;font-family:'Playfair Display',serif}
 .greet{font-size:66px;line-height:.95;color:#a31616;text-shadow:none}
-.greetYear{font-family:'Playfair Display',serif;font-size:62px;color:#c99700;line-height:1.05;text-shadow:0 2px 0 #fff3c4}
+.greetYear{font-family:'Playfair Display',serif;font-size:62px;color:#c99700;line-height:1.05}
 .msg{color:#5b3434;line-height:1.55;font-size:19px;margin:14px 8px}
-label{display:block;text-align:left;margin:18px 0 7px;color:#ffe9b0;font-size:17px}
-input,textarea{width:100%;padding:16px;border:0;border-radius:12px;font-size:16px;font-family:Arial;background:#fffaf0;color:#333;box-shadow:inset 0 2px 8px rgba(0,0,0,.12)}
-.mail{width:76px;height:76px;margin:8px auto;border:1px solid #e8c877;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;background:radial-gradient(circle,rgba(255,220,130,.35),transparent 70%)}
-.fire{font-size:30px;letter-spacing:18px;text-shadow:0 0 18px #ffb347}
-.confetti{position:fixed;top:-10px;width:8px;height:14px;z-index:99;animation:fall 2.6s linear forwards}
+label{display:block;text-align:left;margin:22px 0 9px;color:#ffe9b0;font-size:20px}
+input,textarea{width:100%;padding:19px;border:0;border-radius:16px;font-size:17px;font-family:Arial;background:#fff;color:#333}
+.confetti{position:fixed;top:-10px;width:9px;height:15px;z-index:99;animation:fall 3s linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
 #yt{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
 
-/* 3D gift like photo */
-.giftScene{height:340px;display:flex;align-items:center;justify-content:center;perspective:900px;cursor:pointer}
-.gift3d{position:relative;width:230px;height:230px;transform-style:preserve-3d;transform:rotateX(-12deg) rotateY(-24deg);animation:float 2.6s ease-in-out infinite;filter:drop-shadow(0 34px 24px rgba(0,0,0,.75))}
-@keyframes float{50%{transform:rotateX(-12deg) rotateY(-24deg) translateY(-12px)}}
-.face{position:absolute;inset:35px 0 0 0;background:linear-gradient(120deg,#ff5545,#a31616 45%,#4a0202);box-shadow:inset 0 -30px 35px rgba(0,0,0,.55),inset 16px 0 28px rgba(255,255,255,.16)}
-.front{transform:translateZ(115px)}
-.side{transform:rotateY(90deg) translateZ(115px);background:linear-gradient(120deg,#7a0505,#c41616 50%,#2b0000)}
-.top{inset:auto;left:0;top:-80px;width:230px;height:230px;transform:rotateX(90deg) translateZ(35px);background:linear-gradient(135deg,#ff6a55,#b31616 55%,#5d0202)}
-.ribbon{position:absolute;left:50%;top:0;bottom:0;width:44px;transform:translateX(-50%);background:linear-gradient(90deg,#7a4d00,#ffd968 35%,#fff6c8 50%,#d99a16 72%,#6e4700);box-shadow:0 0 16px rgba(255,210,80,.7)}
-.top .ribbon{top:0;bottom:0}
-.top .ribbon2{position:absolute;top:50%;left:0;right:0;height:44px;transform:translateY(-50%);background:linear-gradient(#fff6c8,#d99a16,#7a4d00)}
-.bow{position:absolute;left:50%;top:-52px;z-index:5;transform:translateX(-50%) rotateY(24deg)}
-.bow:before,.bow:after{content:"";position:absolute;top:0;width:105px;height:64px;background:radial-gradient(ellipse at center,#fff8cf 0,#ffd968 38%,#b97d08 78%,#5d3a00);border-radius:50%/65% 65% 35% 35%;box-shadow:inset 0 0 20px rgba(90,50,0,.7),0 10px 16px rgba(0,0,0,.5)}
-.bow:before{right:10px;transform:rotate(-25deg)}
-.bow:after{left:10px;transform:rotate(25deg)}
-.bowCenter{position:absolute;left:50%;top:26px;width:46px;height:42px;transform:translateX(-50%);background:radial-gradient(circle,#fff8cf,#e9b93d 55%,#7a4d00);border-radius:45%;z-index:6;box-shadow:0 6px 14px rgba(0,0,0,.55)}
-.leaves{font-size:28px;letter-spacing:8px}
+/* Gift exactly like Tiiny photo */
+.giftArea{flex:1;display:flex;align-items:center;justify-content:center;padding:38px 0 30px;cursor:pointer}
+.flatGift{position:relative;width:300px;max-width:86vw;height:215px;filter:drop-shadow(0 28px 24px rgba(0,0,0,.55));animation:float 2.6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.flatBody{position:absolute;left:22px;right:22px;top:62px;bottom:0;background:linear-gradient(100deg,#d40000,#a80000 55%,#6d0000);border-radius:0 0 14px 14px;box-shadow:inset 0 -24px 30px rgba(0,0,0,.35)}
+.flatLid{position:absolute;left:0;right:0;top:18px;height:62px;background:linear-gradient(180deg,#e80000,#b80000 70%,#7a0000);border-radius:14px;box-shadow:0 10px 18px rgba(0,0,0,.35);z-index:2}
+.flatRibbon{position:absolute;left:58%;top:18px;bottom:0;width:42px;background:linear-gradient(90deg,#b97d08,#ffe6a3 38%,#f2c14e 62%,#9a6a00);z-index:3}
+.spark{position:absolute;left:38%;top:-8px;z-index:4;color:#f2c14e;font-size:74px;line-height:1;text-shadow:0 0 18px rgba(255,210,90,.8)}
 </style>
 </head>
 <body>
 
 <section id="s1" class="screen active">
-  <h1 class="script">Happy New Year</h1>
+  <div class="topSmall">A LITTLE SURPRISE AWAITS YOU</div>
+  <h1 class="script">Happy New<br>Year</h1>
   <div class="year">2027</div>
-  <p class="small">A SPECIAL GIFT FOR YOU</p>
-  <div class="orn">— ❦ —</div>
-  <div class="giftScene" onclick="openGift()">
-    <div class="gift3d">
-      <div class="face top"><div class="ribbon"></div><div class="ribbon2"></div></div>
-      <div class="face side"><div class="ribbon"></div></div>
-      <div class="face front"><div class="ribbon"></div></div>
-      <div class="bow"><div class="bowCenter"></div></div>
+  <div class="special">A SPECIAL GIFT FOR YOU</div>
+
+  <div class="giftArea" onclick="openGift()">
+    <div class="flatGift">
+      <div class="flatBody"></div>
+      <div class="flatLid"></div>
+      <div class="flatRibbon"></div>
+      <div class="spark">✦</div>
     </div>
   </div>
-  <div class="leaves">🍂 ✨ 🔴</div>
-  <button class="btn red" onclick="openGift()">Tap to Open &nbsp;🎁</button>
-  <p class="sub">Tap the gift to reveal your surprise⌄</p>
+
+  <button class="btn" onclick="openGift()">Tap to Open</button>
+  <p class="sub">Tap the gift to reveal your surprise</p>
   <div class="dots">● ○ ○ ○</div>
 </section>
 
 <section id="s2" class="screen">
-  <h1 class="script" style="font-size:46px">Happy New Year</h1>
-  <div class="year" style="font-size:31px">2027</div>
-  <div class="card">
-    <div>📅</div>
-    <h2>JANUARY</h2>
-    <div class="y">— 2027 —</div>
-    <div style="color:#c99a2e">📅</div>
-    <div id="cal"></div>
-    <div class="pill">FRIDAY</div>
-    <p style="font-size:19px"><i>New Year • New Beginnings</i></p>
-    <div style="color:#c99a2e">♡</div>
-  </div>
-  <button class="btn" onclick="go(3)">Reveal Your Greeting &nbsp;›</button>
-  <p class="sub">January 1, 2027 • A brand new year begins</p>
-  <div class="dots">○ ● ○ ○</div>
-</section>
-
-<section id="s3" class="screen">
-  <div class="fire">🎆 ✨ 🎆</div>
-  <p class="small">HAPPY NEW YEAR</p>
-  <div class="orn">— ❦ —</div>
-  <div class="card">
-    <div style="color:#c99a2e">❦</div>
-    <div class="script greet">Happy<br>New Year</div>
-    <div class="greetYear">2027</div>
-    <p class="msg">May your year be filled<br>with health, happiness, success<br>and golden moments.</p>
-    <div style="color:#c99a2e">♡</div>
-    <p class="script" style="color:#a31616;font-size:36px;margin:8px">With warmest wishes</p>
-    <div style="font-size:36px;text-align:right">🍂🟡🔴</div>
-  </div>
-  <button class="btn" onclick="go(4)">Send a Private Reply &nbsp;♡</button>
-  <p class="sub">Share your wishes with someone special</p>
-  <div class="dots">○ ○ ● ○</div>
-</section>
-
-<section id="s4" class="screen">
-  <div class="mail">✉️</div>
-  <h1 class="script">Private Reply</h1>
-  <p style="font-size:19px;color:#f7dc9a;margin:6px">Leave a heartfelt message</p>
-  <div class="orn">— ♡ —</div>
-  <label>Your Name</label>
-  <input id="rname" placeholder="👤  Enter your name">
-  <label>Your Message</label>
-  <textarea id="rmsg" rows="5" maxlength="200" placeholder="💬  Write your New Year wish..."></textarea>
-  <div style="text-align:right;color:#f7dc9a;margin-top:6px"><span id="count">0</span> / 200</div>
-  <button class="btn" onclick="sendReply()">➤ &nbsp;Send Message</button>
-  <p id="status"></p>
-  <p class="sub">🔒 Your message is private<br>and only for them.</p>
-  <button class="btn red" onclick="shareSite()">Share This Wish ✨</button>
-  <div class="dots">○ ○ ○ ●</div>
-</section>
-
-<div id="yt"></div>
-<script>
-const SUPABASE_URL='https://kjxffcssgxkqfrsyzhef.supabase.co';
-const SUPABASE_KEY='sb_publishable_jTdvrRAEjvJvQiWDeIEqCA_Jazj3Lsk';
-let songStarted=false;
-function go(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');window.scrollTo(0,0);}
-function startSong(){if(songStarted)return;songStarted=true;document.getElementById('yt').innerHTML='<iframe width="1" height="1" src="https://www.youtube-nocookie.com/embed/ES0S-BkMnXM?autoplay=1&loop=1&playlist=ES0S-BkMnXM&controls=0" allow="autoplay; encrypted-media" frameborder="0"></iframe>';}
-function openGift(){startSong();confetti();setTimeout(()=>go(2),700);}
-function confetti(){for(let i=0;i<80;i++){let c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#ffd700','#fff2b0','#e02b2b','#d4af37'][i%4];c.style.animationDelay=(Math.random()*.5)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3400);}}
-let cal=document.getElementById('cal');
-['SUN','MON','TUE','WED','THU','FRI','SAT'].forEach(d=>cal.innerHTML+='<b>'+d+'</b>');
-for(let i=0;i<5;i++)cal.innerHTML+='<span></span>';
-for(let d=1;d<=31;d++)cal.innerHTML+='<span class="'+(d==1?'one':'')+'">'+d+'</span>';
-document.getElementById('rmsg').oninput=e=>document.getElementById('count').textContent=e.target.value.length;
-async function sendReply(){
-  let name=document.getElementById('rname').value.trim(),message=document.getElementById('rmsg').value.trim(),status=document.getElementById('status');
-  if(!name||!message){status.textContent='Please enter your name and message';return;}
-  status.textContent='Sending...';
-  try{
-    let res=await fetch(SUPABASE_URL+'/rest/v1/replies',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({name:name,message:message})});
-    status.textContent=res.ok?'Thank you! Your private reply was sent ❤️':'Failed code '+res.status;
-    if(res.ok){document.getElementById('rmsg').value='';document.getElementById('count').textContent=0;confetti();}
-  }catch(e){status.textContent='Network error, try again';}
-}
-async function shareSite(){if(navigator.share)await navigator.share({title:'Happy New Year 2027',text:'A little surprise awaits you ✨',url:location.href});else{await navigator.clipboard.writeText(location.href);alert('Link copied');}}
-</script>
-</body>
-</html>
+  <h1 class="script" style="font-size:52px;margin-top:0">Happy New Year</h1>
+  <div class="year" style
