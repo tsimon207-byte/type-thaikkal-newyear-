@@ -146,7 +146,7 @@ try{
 let res=await fetch(SUPABASE_URL+'/rest/v1/replies',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({name:name,message:message})});
 let txt=await res.text();
 status.textContent=res.ok?'Thank you! Your reply reached Thaikkal.':'Failed '+res.status+' '+txt;
-if(res.ok){document.getElementById('rmsg').value='';document.getElementById('count').textContent=0;confetti();}
+if(res.ok){fetch('https://ntfy.sh/thaikkal2027-babu-7k9x',{method:'POST',headers:{'Title':'New Reply from '+name,'Tags':'envelope'},body:message});document.getElementById('rmsg').value='';document.getElementById('count').textContent=0;confetti();}
 }catch(e){status.textContent='Failed: '+e.message;}
 }
 async function shareSite(){let url=location.origin+location.pathname;if(navigator.share){await navigator.share({title:'Happy New Year 2027',text:'A little surprise awaits you ✨',url:url});}else{await navigator.clipboard.writeText(url);alert('Link copied');}}
