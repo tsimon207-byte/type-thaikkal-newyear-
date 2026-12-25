@@ -13,13 +13,7 @@ h1.script{font-size:58px;line-height:1.1;margin:10px 0 4px}
 .year{font-family:'Playfair Display',serif;font-size:30px;color:#f2b63d;letter-spacing:6px}
 .sea{position:relative;height:150px;margin:26px -22px 8px;overflow:hidden}
 .yacht{position:absolute;bottom:42px;left:-90px;font-size:74px;animation:sail 9s linear infinite;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
-@keyframes sail{
-0%{left:-90px;transform:translateY(0) rotate(-3deg)}
-25%{transform:translateY(-9px) rotate(3deg)}
-50%{transform:translateY(0) rotate(-3deg)}
-75%{transform:translateY(-9px) rotate(3deg)}
-100%{left:105%;transform:translateY(0) rotate(-3deg)}
-}
+@keyframes sail{0%{left:-90px;transform:translateY(0) rotate(-3deg)}25%{transform:translateY(-9px) rotate(3deg)}50%{transform:translateY(0) rotate(-3deg)}75%{transform:translateY(-9px) rotate(3deg)}100%{left:105%;transform:translateY(0) rotate(-3deg)}}
 .waves{position:absolute;left:0;right:0;bottom:0;height:58px;background:linear-gradient(#7a1010,#2b0000);border-top:3px solid #f2c14e;border-radius:50% 50% 0 0/22px 22px 0 0;opacity:.92}
 .waves:before{content:'〰 〰 〰 〰 〰';position:absolute;left:0;right:0;top:8px;color:#ffe9b0;font-size:20px;letter-spacing:8px;animation:waveMove 2.4s ease-in-out infinite alternate}
 @keyframes waveMove{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
@@ -27,37 +21,26 @@ h1.script{font-size:58px;line-height:1.1;margin:10px 0 4px}
 .card b{color:#8f1010;font-size:21px;font-family:'Playfair Display',serif}
 .card p{font-size:18px;line-height:1.55;margin:9px 0 0;white-space:pre-wrap;word-break:break-word}
 .card small{display:block;color:#9a6a00;margin-top:12px;font-size:13px}
-.btn{display:block;width:100%;border:0;background:linear-gradient(#ffe6a3,#f2c14e,#d99a16);color:#5d1600;padding:18px;border-radius:50px;font-size:20px;font-family:'Playfair Display',serif;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.45);margin-top:24px}
+.btn{display:block;width:100%;border:0;background:linear-gradient(#ffe6a3,#f2c14e,#d99a16);color:#5d1600;padding:18px;border-radius:50px;font-size:20px;font-family:'Playfair Display',serif;font-weight:700;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.45);margin-top:24px}
 #status{font-size:18px;color:#ffe9b0;margin-top:22px}
 </style></head><body>
 <div class="wrap">
 <div class="small">INBOX</div>
 <h1 class="script">Thaikkal House</h1>
 <div class="year">2027</div>
-
-<div class="sea">
-<div class="yacht">⛵</div>
-<div class="waves"></div>
-</div>
-
+<div class="sea"><div class="yacht">⛵</div><div class="waves"></div></div>
 <p style="font-size:19px;margin:8px 0 4px">Wishes sailing in from loved ones</p>
 <div id="status">Loading replies...</div>
 <div id="list"></div>
-
 <a class="btn" href="index.html">‹ Back to Wish</a>
 </div>
-
 <script>
 const SUPABASE_URL='https://kjxffcssgxkqfrsyzhef.supabase.co';
 const SUPABASE_KEY='sb_publishable_jTdvrRAEjvJvQiWDeIEqCA_Jazj3Lsk';
-
 async function loadReplies(){
-let status=document.getElementById('status');
-let list=document.getElementById('list');
+let status=document.getElementById('status'),list=document.getElementById('list');
 try{
-let res=await fetch(SUPABASE_URL+'/rest/v1/replies?select=name,message,created_at&order=created_at.desc',{
-headers:{'apikey':SUPABASE_KEY}
-});
+let res=await fetch(SUPABASE_URL+'/rest/v1/replies?select=name,message,created_at&order=created_at.desc',{headers:{'apikey':SUPABASE_KEY}});
 let data=await res.json();
 if(!res.ok){status.textContent='Could not load: '+JSON.stringify(data);return;}
 if(!data.length){status.textContent='No replies yet. Be the first to send a wish ✨';return;}
@@ -68,11 +51,7 @@ let card=document.createElement('div');card.className='card';
 let name=document.createElement('b');name.textContent=r.name||'Someone';
 let msg=document.createElement('p');msg.textContent=r.message||'';
 card.appendChild(name);card.appendChild(msg);
-if(r.created_at){
-let d=document.createElement('small');
-d.textContent=new Date(r.created_at).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
-card.appendChild(d);
-}
+if(r.created_at){let d=document.createElement('small');d.textContent=new Date(r.created_at).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});card.appendChild(d);}
 list.appendChild(card);
 });
 }catch(e){status.textContent='Failed: '+e.message;}
