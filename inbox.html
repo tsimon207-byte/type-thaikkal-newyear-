@@ -1,20 +1,82 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Replies</title>
-<style>body{margin:0;padding:24px;font-family:Georgia;background:radial-gradient(ellipse at 50% 0,#c40000,#2b0000);color:#fff;min-height:100vh}
-h1{color:#ffe9b0;text-align:center}.card{background:#fffdf4;color:#5b3434;border:2px solid #c99a2e;border-radius:18px;padding:18px;margin:16px auto;max-width:430px}
-.card b{color:#a31616;font-size:20px}.time{color:#999;font-size:13px;margin-top:10px}
-input,button{width:100%;max-width:430px;display:block;margin:14px auto;padding:18px;border:0;border-radius:50px;font-size:18px}
-button{background:linear-gradient(#ffe6a3,#d99a16);font-weight:bold;color:#5d1600}</style></head><body>
-<h1>💌 Private Replies</h1>
-<div id="lock"><input id="pass" type="password" placeholder="Enter password"><button onclick="unlock()">Open Inbox</button></div>
-<div id="list"></div>
-<script>
-const URL='https://kjxffcssgxkqfrsyzhef.supabase.co';
-const KEY='sb_publishable_jTdvrRAEjvJvQiWDeIEqCA_Jazj3Lsk';
-async function unlock(){
-if(document.getElementById('pass').value!=='thaikkal2027'){alert('Wrong password');return;}
-document.getElementById('lock').style.display='none';
-let r=await fetch(URL+'/rest/v1/replies?select=*&order=id.desc',{headers:{apikey:KEY}});
-let data=await r.json();
-document.getElementById('list').innerHTML=data.length?data.map(x=>'<div class="card"><b>'+x.name+'</b><p>'+x.message+'</p><div class="time">'+new Date(x.created_at).toLocaleString()+'</div></div>').join(''):'<p style="text-align:center">No replies yet</p>';
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thaikkal House - Inbox</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff;text-align:center;font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 12%,#c40000,#7a0000 48%,#2b0000);min-height:100svh}
+.wrap{max-width:430px;margin:auto;padding:36px 22px 40px}
+.small{letter-spacing:5px;font-size:13px;color:#ffe9b0}
+.script{font-family:'Great Vibes',cursive;font-weight:400;color:#ffe9b0}
+h1.script{font-size:58px;line-height:1.1;margin:10px 0 4px}
+.year{font-family:'Playfair Display',serif;font-size:30px;color:#f2b63d;letter-spacing:6px}
+.sea{position:relative;height:150px;margin:26px -22px 8px;overflow:hidden}
+.yacht{position:absolute;bottom:42px;left:-90px;font-size:74px;animation:sail 9s linear infinite;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
+@keyframes sail{
+0%{left:-90px;transform:translateY(0) rotate(-3deg)}
+25%{transform:translateY(-9px) rotate(3deg)}
+50%{transform:translateY(0) rotate(-3deg)}
+75%{transform:translateY(-9px) rotate(3deg)}
+100%{left:105%;transform:translateY(0) rotate(-3deg)}
 }
-</script></body></html>
+.waves{position:absolute;left:0;right:0;bottom:0;height:58px;background:linear-gradient(#7a1010,#2b0000);border-top:3px solid #f2c14e;border-radius:50% 50% 0 0/22px 22px 0 0;opacity:.92}
+.waves:before{content:'〰 〰 〰 〰 〰';position:absolute;left:0;right:0;top:8px;color:#ffe9b0;font-size:20px;letter-spacing:8px;animation:waveMove 2.4s ease-in-out infinite alternate}
+@keyframes waveMove{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.card{background:linear-gradient(160deg,#fffdf4,#f8ecd2,#ecd9ae);color:#5b3434;border:2px solid #c99a2e;border-radius:20px;padding:20px;margin:16px 0;text-align:left;box-shadow:0 18px 36px rgba(0,0,0,.55)}
+.card b{color:#8f1010;font-size:21px;font-family:'Playfair Display',serif}
+.card p{font-size:18px;line-height:1.55;margin:9px 0 0;white-space:pre-wrap;word-break:break-word}
+.card small{display:block;color:#9a6a00;margin-top:12px;font-size:13px}
+.btn{display:block;width:100%;border:0;background:linear-gradient(#ffe6a3,#f2c14e,#d99a16);color:#5d1600;padding:18px;border-radius:50px;font-size:20px;font-family:'Playfair Display',serif;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.45);margin-top:24px}
+#status{font-size:18px;color:#ffe9b0;margin-top:22px}
+</style></head><body>
+<div class="wrap">
+<div class="small">INBOX</div>
+<h1 class="script">Thaikkal House</h1>
+<div class="year">2027</div>
+
+<div class="sea">
+<div class="yacht">⛵</div>
+<div class="waves"></div>
+</div>
+
+<p style="font-size:19px;margin:8px 0 4px">Wishes sailing in from loved ones</p>
+<div id="status">Loading replies...</div>
+<div id="list"></div>
+
+<a class="btn" href="index.html">‹ Back to Wish</a>
+</div>
+
+<script>
+const SUPABASE_URL='https://kjxffcssgxkqfrsyzhef.supabase.co';
+const SUPABASE_KEY='sb_publishable_jTdvrRAEjvJvQiWDeIEqCA_Jazj3Lsk';
+
+async function loadReplies(){
+let status=document.getElementById('status');
+let list=document.getElementById('list');
+try{
+let res=await fetch(SUPABASE_URL+'/rest/v1/replies?select=name,message,created_at&order=created_at.desc',{
+headers:{'apikey':SUPABASE_KEY}
+});
+let data=await res.json();
+if(!res.ok){status.textContent='Could not load: '+JSON.stringify(data);return;}
+if(!data.length){status.textContent='No replies yet. Be the first to send a wish ✨';return;}
+status.textContent=data.length+(data.length==1?' reply':' replies');
+list.innerHTML='';
+data.forEach(function(r){
+let card=document.createElement('div');card.className='card';
+let name=document.createElement('b');name.textContent=r.name||'Someone';
+let msg=document.createElement('p');msg.textContent=r.message||'';
+card.appendChild(name);card.appendChild(msg);
+if(r.created_at){
+let d=document.createElement('small');
+d.textContent=new Date(r.created_at).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+card.appendChild(d);
+}
+list.appendChild(card);
+});
+}catch(e){status.textContent='Failed: '+e.message;}
+}
+loadReplies();
+</script>
+</body></html>
