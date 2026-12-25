@@ -128,7 +128,7 @@ input,textarea{width:100%;padding:19px;border:0;border-radius:16px;font-size:17p
 <button class="btn" style="margin-top:20px" onclick="sendReply()">Send Message</button>
 <p id="status" style="font-size:18px"></p>
 <button class="btn" style="margin-top:20px" onclick="shareSite()">Share This Wish ✨</button>
-<button class="btn" style="margin-top:16px" onclick="showInbox()">Next: Inbox ›</button>
+<button class="btn" style="margin-top:16px" onclick="showInbox()">See Inbox</button>
 <div class="dots">○ ○ ○ ○ ● ○</div>
 </section>
 
@@ -176,4 +176,3 @@ async function showInbox(){go(5);let status=document.getElementById('inboxStatus
 async function shareSite(){let url=location.origin+location.pathname;if(navigator.share){await navigator.share({title:'Happy New Year 2027',text:'A little surprise awaits you ✨',url:url});}else{await navigator.clipboard.writeText(url);alert('Link copied');}}
 </script>
 </body></html>
-
