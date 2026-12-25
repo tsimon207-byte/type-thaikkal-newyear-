@@ -35,7 +35,7 @@ input,textarea{width:100%;padding:19px;border:0;border-radius:16px;font-size:17p
 .nameBig{font-family:'Great Vibes',cursive;font-size:58px;color:#ffe9b0;line-height:1.1;margin:8px 0}
 .confetti{position:fixed;top:-10px;width:9px;height:15px;z-index:99;animation:fall 3s linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
-#yt{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
+#yt{position:fixed;left:-9999px;top:0;width:200px;height:200px;opacity:0;pointer-events:none}
 .envelopeWrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
 .envelope{position:relative;width:330px;max-width:88vw;height:220px;background:linear-gradient(160deg,#fff6dc,#ecd9ae);border:2px solid #c99a2e;border-radius:16px;box-shadow:0 28px 45px rgba(0,0,0,.6);overflow:hidden;animation:float 2.6s ease-in-out infinite}
 .envelope:before{content:'';position:absolute;left:0;right:0;top:0;height:118px;background:linear-gradient(#e80000,#8f0000);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .8s;transform-origin:top;z-index:2}
@@ -154,14 +154,16 @@ input,textarea{width:100%;padding:19px;border:0;border-radius:16px;font-size:17p
 </section>
 <div id="yt"></div>
 
+<script src="https://www.youtube.com/iframe_api"></script>
 <script>
 const SUPABASE_URL='https://kjxffcssgxkqfrsyzhef.supabase.co';
 const SUPABASE_KEY='sb_publishable_jTdvrRAEjvJvQiWDeIEqCA_Jazj3Lsk';
-let songStarted=false,recipient='',typingStarted=false;
+let songStarted=false,recipient='',typingStarted=false,player=null,playerReady=false,wantPlay=false;
+function onYouTubeIframeAPIReady(){player=new YT.Player('yt',{height:'200',width:'200',videoId:'ES0S-BkMnXM',playerVars:{start:79,autoplay:0,controls:0,loop:1,playlist:'ES0S-BkMnXM',playsinline:1,rel:0},events:{onReady:function(){playerReady=true;player.seekTo(79,true);if(wantPlay)startSong();},onStateChange:function(e){if(e.data===YT.PlayerState.ENDED){player.seekTo(79,true);player.playVideo();}}}});}
 function go(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');window.scrollTo(0,0);if(n==4)confetti();}
 function startWish(){recipient=document.getElementById('toName').value.trim();if(!recipient){document.getElementById('nameError').textContent='Please enter your name';return;}document.querySelectorAll('.forName').forEach(e=>e.textContent=recipient);document.getElementById('rname').value=recipient;startSong();confetti();go(1);}
 function startTypewriter(){if(typingStarted)return;typingStarted=true;const text=recipient+', may your year be filled with health, happiness, success and golden moments.';const box=document.getElementById('typedText');let i=0;box.textContent='';const timer=setInterval(function(){box.textContent+=text[i];i++;if(i>=text.length)clearInterval(timer);},55);}
-function startSong(){if(songStarted)return;songStarted=true;document.getElementById('yt').innerHTML='<iframe width="1" height="1" src="https://www.youtube-nocookie.com/embed/ES0S-BkMnXM?autoplay=1&loop=1&playlist=ES0S-BkMnXM&controls=0" allow="autoplay; encrypted-media" frameborder="0"></iframe>';}
+function startSong(){wantPlay=true;if(songStarted)return;if(playerReady&&player){songStarted=true;player.unMute();player.setVolume(100);player.seekTo(79,true);player.playVideo();}}
 function openGift(){startSong();confetti();setTimeout(function(){go(2);},700);}
 function openEnvelope(){document.getElementById('envelope').classList.add('open');confetti();setTimeout(function(){document.getElementById('envStage').style.display='none';document.getElementById('greetCard').style.display='block';window.scrollTo(0,0);startTypewriter();},850);}
 function confetti(){for(let i=0;i<80;i++){let c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#ffd700','#f2c14e','#fff2b0','#d99a16'][i%4];c.style.animationDelay=(Math.random()*.6)+'s';document.body.appendChild(c);setTimeout(function(){c.remove();},3800);}}
