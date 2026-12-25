@@ -52,29 +52,29 @@ input,textarea{width:100%;padding:19px;border:0;border-radius:16px;font-size:17p
 #typedText::after{content:'|';color:#c99700;animation:blink .7s infinite}
 @keyframes blink{50%{opacity:0}}
 .familyPhoto{width:108%;max-width:none;margin:10px -4% -18px;display:block}
+.boatWrap{width:300px;max-width:86vw;margin:14px auto 2px;filter:drop-shadow(0 0 22px rgba(255,200,60,.55))}
+.boat{transform-origin:150px 128px;animation:rock 3.2s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-7px)}}
+.tide{animation:tideMove 2.6s ease-in-out infinite alternate}
+.tide2{animation:tideMove 3.4s ease-in-out infinite alternate-reverse}
+@keyframes tideMove{from{transform:translateX(-12px)}to{transform:translateX(12px)}}
+.replyCard{background:linear-gradient(160deg,#fffdf4,#f8ecd2,#ecd9ae);color:#5b3434;border:2px solid #c99a2e;border-radius:20px;padding:20px;margin:16px 0;text-align:left;box-shadow:0 18px 36px rgba(0,0,0,.55)}
+.replyCard b{color:#8f1010;font-size:21px;font-family:'Playfair Display',serif}
+.replyCard p{font-size:18px;line-height:1.55;margin:9px 0 0;white-space:pre-wrap;word-break:break-word}
+.replyCard small{display:block;color:#9a6a00;margin-top:12px;font-size:13px}
 </style></head><body>
 
 <section id="s0" class="screen active" style="padding-top:22px">
 <svg class="lighthouse" viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#9a6a00"/><stop offset=".35" stop-color="#ffe6a3"/><stop offset=".6" stop-color="#f2c14e"/><stop offset="1" stop-color="#8a5d00"/></linearGradient>
+<defs><linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#9a6a00"/><stop offset=".35" stop-color="#ffe6a3"/><stop offset=".6" stop-color="#f2c14e"/><stop offset="1" stop-color="#8a5d00"/></linearGradient>
 <linearGradient id="beamL" x1="1" x2="0"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
-<linearGradient id="beamR" x1="0" x2="1"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
-</defs>
-<g class="beamGroup">
-<polygon points="142,40 4,8 4,86 142,56" fill="url(#beamL)"/>
-<polygon points="158,40 296,8 296,86 158,56" fill="url(#beamR)"/>
-</g>
-<polygon points="150,4 168,30 132,30" fill="url(#gold)"/>
-<rect x="147" y="0" width="6" height="12" fill="#ffe6a3"/>
-<rect x="130" y="30" width="40" height="34" rx="4" fill="#fff3b0" stroke="#d99a16" stroke-width="5"/>
-<circle cx="150" cy="47" r="11" fill="#ffd700"/>
+<linearGradient id="beamR" x1="0" x2="1"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient></defs>
+<g class="beamGroup"><polygon points="142,40 4,8 4,86 142,56" fill="url(#beamL)"/><polygon points="158,40 296,8 296,86 158,56" fill="url(#beamR)"/></g>
+<polygon points="150,4 168,30 132,30" fill="url(#gold)"/><rect x="147" y="0" width="6" height="12" fill="#ffe6a3"/>
+<rect x="130" y="30" width="40" height="34" rx="4" fill="#fff3b0" stroke="#d99a16" stroke-width="5"/><circle cx="150" cy="47" r="11" fill="#ffd700"/>
 <rect x="122" y="64" width="56" height="10" rx="3" fill="url(#gold)"/>
-<polygon points="132,74 168,74 176,198 124,198" fill="#fff8dc"/>
-<polygon points="130,96 170,96 172,122 128,122" fill="#c40000"/>
-<polygon points="126,146 174,146 176,172 124,172" fill="#c40000"/>
-<rect x="144" y="128" width="12" height="18" rx="6" fill="#6b3d00"/>
-<polygon points="108,198 192,198 206,214 94,214" fill="url(#gold)"/>
+<polygon points="132,74 168,74 176,198 124,198" fill="#fff8dc"/><polygon points="130,96 170,96 172,122 128,122" fill="#c40000"/><polygon points="126,146 174,146 176,172 124,172" fill="#c40000"/>
+<rect x="144" y="128" width="12" height="18" rx="6" fill="#6b3d00"/><polygon points="108,198 192,198 206,214 94,214" fill="url(#gold)"/>
 </svg>
 <p class="small" style="margin-top:10px">A SPECIAL WISH FOR</p>
 <h1 class="script" style="font-size:56px;margin:8px 0 4px">Your Name</h1>
@@ -83,38 +83,30 @@ input,textarea{width:100%;padding:19px;border:0;border-radius:16px;font-size:17p
 <input id="toName" placeholder="Enter your name" style="text-align:center;font-size:20px">
 <button class="btn" style="margin-top:20px" onclick="startWish()">Open My Surprise ✨</button>
 <p id="nameError" style="color:#ffe9b0"></p>
-<div class="dots" style="margin-top:auto">● ○ ○ ○ ○</div>
+<div class="dots" style="margin-top:auto">● ○ ○ ○ ○ ○</div>
 </section>
 
 <section id="s1" class="screen">
-<div class="small">A LITTLE SURPRISE AWAITS YOU</div>
-<div class="nameBig forName"></div>
-<h1 class="script" style="font-size:60px">Happy New Year</h1>
-<div class="year">2027</div>
+<div class="small">A LITTLE SURPRISE AWAITS YOU</div><div class="nameBig forName"></div>
+<h1 class="script" style="font-size:60px">Happy New Year</h1><div class="year">2027</div>
 <div class="small" style="margin-top:18px">A SPECIAL GIFT FOR YOU</div>
 <div class="giftArea" onclick="openGift()"><div class="flatGift"><div class="flatBody"></div><div class="flatLid"></div><div class="flatRibbon"></div><div class="spark">✦</div></div></div>
-<button class="btn" onclick="openGift()">Tap to Open</button>
-<p class="sub">Tap the gift to reveal your surprise</p>
-<div class="dots">○ ● ○ ○ ○</div>
+<button class="btn" onclick="openGift()">Tap to Open</button><p class="sub">Tap the gift to reveal your surprise</p>
+<div class="dots">○ ● ○ ○ ○ ○</div>
 </section>
 
 <section id="s2" class="screen">
-<h1 class="script" style="font-size:52px;margin-top:0">Happy New Year</h1>
-<div class="year" style="font-size:34px">2027</div>
+<h1 class="script" style="font-size:52px;margin-top:0">Happy New Year</h1><div class="year" style="font-size:34px">2027</div>
 <div class="card"><h2>JANUARY</h2><div class="y">— 2027 —</div><div id="cal"></div><div class="pill">FRIDAY</div><p style="font-size:19px"><i>New Year • New Beginnings</i></p></div>
 <button class="btn" style="margin-top:auto" onclick="go(3)">Reveal Your Greeting ›</button>
-<p class="sub">January 1, 2027 • A brand new year begins</p>
-<div class="dots">○ ○ ● ○ ○</div>
+<p class="sub">January 1, 2027 • A brand new year begins</p><div class="dots">○ ○ ● ○ ○ ○</div>
 </section>
 
 <section id="s3" class="screen">
 <p class="small">HAPPY NEW YEAR</p>
-<div id="envStage" class="envelopeWrap" onclick="openEnvelope()">
-<div class="envelope" id="envelope"><div class="seal">✦</div><div class="envFor">FOR</div><div class="envName forName"></div></div>
-<p class="sub" style="margin-top:34px">Tap the envelope to open<br>your greeting</p>
-</div>
-<div id="greetCard">
-<div class="card">
+<div id="envStage" class="envelopeWrap" onclick="openEnvelope()"><div class="envelope" id="envelope"><div class="seal">✦</div><div class="envFor">FOR</div><div class="envName forName"></div></div>
+<p class="sub" style="margin-top:34px">Tap the envelope to open<br>your greeting</p></div>
+<div id="greetCard"><div class="card">
 <p class="script" style="color:#a31616;font-size:42px;margin:0">Dear <span class="forName"></span>,</p>
 <p class="msg" style="font-size:20px">Babu Simon &amp; Family wishes you a Happy New Year.</p>
 <div class="script greet">Happy<br>New Year</div><div class="greetYear">2027</div>
@@ -123,39 +115,52 @@ input,textarea{width:100%;padding:19px;border:0;border-radius:16px;font-size:17p
 <p class="script" style="color:#a31616;font-size:34px;line-height:1.25;margin:6px 0 0">Johan, Johanna, Jerusha,<br>Shanty &amp; Babu</p>
 <img class="familyPhoto" src="IMG-20261224-WA4954.jpg" alt="Babu Simon and Family">
 </div>
-<button class="btn" onclick="go(4)">Send a Private Reply ♡</button>
-<p class="sub">Share your wishes with someone special</p>
-</div>
-<div class="dots">○ ○ ○ ● ○</div>
+<button class="btn" onclick="go(4)">Send a Private Reply ♡</button><p class="sub">Share your wishes with someone special</p></div>
+<div class="dots">○ ○ ○ ● ○ ○</div>
 </section>
 
 <section id="s4" class="screen">
 <div style="font-size:34px;color:#ffe9b0">✉</div>
-<h1 class="script" style="font-size:64px;margin-top:6px">Private Reply</h1>
-<p style="font-size:21px">Leave a heartfelt message</p>
+<h1 class="script" style="font-size:64px;margin-top:6px">Private Reply</h1><p style="font-size:21px">Leave a heartfelt message</p>
 <label>Your Name</label><input id="rname" placeholder="Enter your name">
 <label>Your Message</label><textarea id="rmsg" rows="6" maxlength="1000" placeholder="Write your New Year wish..."></textarea>
 <div style="text-align:right;color:#ffe9b0;margin-top:6px"><span id="count">0</span> / 1000</div>
 <button class="btn" style="margin-top:20px" onclick="sendReply()">Send Message</button>
 <p id="status" style="font-size:18px"></p>
-<p class="sub">🔒 Your message is private<br>and only for Thaikkal.</p>
 <button class="btn" style="margin-top:20px" onclick="shareSite()">Share This Wish ✨</button>
-<div class="dots">○ ○ ○ ○ ●</div>
+<button class="btn" style="margin-top:16px" onclick="showInbox()">Next: Inbox ›</button>
+<div class="dots">○ ○ ○ ○ ● ○</div>
+</section>
+
+<section id="s5" class="screen" style="padding-top:36px">
+<div class="small">INBOX</div>
+<h1 class="script" style="font-size:58px;line-height:1.1;margin:10px 0 4px">Thaikkal House</h1>
+<div class="year" style="font-size:30px">2027</div>
+<svg class="boatWrap" viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="goldBoat" x1="0" x2="1"><stop offset="0" stop-color="#9a6a00"/><stop offset=".35" stop-color="#ffe6a3"/><stop offset=".6" stop-color="#f2c14e"/><stop offset="1" stop-color="#8a5d00"/></linearGradient></defs>
+<g class="boat"><polygon points="150,8 198,112 104,126" fill="url(#goldBoat)"/><polygon points="52,136 248,136 218,172 82,172" fill="url(#goldBoat)"/></g>
+<g fill="none" stroke="url(#goldBoat)" stroke-width="5" stroke-linecap="round"><path class="tide" d="M8 182 q18 -14 36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0"/></g>
+</svg>
+<svg class="boatWrap" style="margin-top:-8px" viewBox="0 0 300 34" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="#f2c14e" stroke-width="4" stroke-linecap="round" opacity=".75">
+<path class="tide2" d="M8 12 q18 -12 36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0"/>
+<path class="tide" d="M24 28 q18 -12 36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0" opacity=".55"/>
+</g></svg>
+<p style="font-size:19px;margin:10px 0 4px">Wishes sailing in from loved ones</p>
+<div id="inboxStatus" style="font-size:18px;color:#ffe9b0;margin-top:14px">Loading replies...</div>
+<div id="inboxList"></div>
+<button class="btn" style="margin-top:24px" onclick="go(4)">‹ Back</button>
+<div class="dots">○ ○ ○ ○ ○ ●</div>
 </section>
 <div id="yt"></div>
 
 <script>
 const SUPABASE_URL='https://kjxffcssgxkqfrsyzhef.supabase.co';
 const SUPABASE_KEY='sb_publishable_jTdvrRAEjvJvQiWDeIEqCA_Jazj3Lsk';
-let songStarted=false, recipient='', typingStarted=false;
+let songStarted=false,recipient='',typingStarted=false;
 function go(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');window.scrollTo(0,0);if(n==4)confetti();}
 function startWish(){recipient=document.getElementById('toName').value.trim();if(!recipient){document.getElementById('nameError').textContent='Please enter your name';return;}document.querySelectorAll('.forName').forEach(e=>e.textContent=recipient);document.getElementById('rname').value=recipient;startSong();confetti();go(1);}
-function startTypewriter(){
-if(typingStarted)return;typingStarted=true;
-const text=recipient+', may your year be filled with health, happiness, success and golden moments.';
-const box=document.getElementById('typedText');let i=0;box.textContent='';
-const timer=setInterval(function(){box.textContent+=text[i];i++;if(i>=text.length)clearInterval(timer);},55);
-}
+function startTypewriter(){if(typingStarted)return;typingStarted=true;const text=recipient+', may your year be filled with health, happiness, success and golden moments.';const box=document.getElementById('typedText');let i=0;box.textContent='';const timer=setInterval(function(){box.textContent+=text[i];i++;if(i>=text.length)clearInterval(timer);},55);}
 function startSong(){if(songStarted)return;songStarted=true;document.getElementById('yt').innerHTML='<iframe width="1" height="1" src="https://www.youtube-nocookie.com/embed/ES0S-BkMnXM?autoplay=1&loop=1&playlist=ES0S-BkMnXM&controls=0" allow="autoplay; encrypted-media" frameborder="0"></iframe>';}
 function openGift(){startSong();confetti();setTimeout(function(){go(2);},700);}
 function openEnvelope(){document.getElementById('envelope').classList.add('open');confetti();setTimeout(function(){document.getElementById('envStage').style.display='none';document.getElementById('greetCard').style.display='block';window.scrollTo(0,0);startTypewriter();},850);}
@@ -166,17 +171,9 @@ for(let i=0;i<5;i++)cal.innerHTML+='<span></span>';
 for(let d=1;d<=31;d++)cal.innerHTML+='<span class="'+(d==1?'one':'')+'">'+d+'</span>';
 document.getElementById('rmsg').oninput=function(e){document.getElementById('count').textContent=e.target.value.length;};
 document.getElementById('toName').addEventListener('keydown',function(e){if(e.key==='Enter')startWish();});
-async function sendReply(){
-let name=document.getElementById('rname').value.trim(),message=document.getElementById('rmsg').value.trim(),status=document.getElementById('status');
-if(!name||!message){status.textContent='Please enter your name and message';return;}
-status.textContent='Sending...';
-try{
-let res=await fetch(SUPABASE_URL+'/rest/v1/replies',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({name:name,message:message})});
-let txt=await res.text();
-status.textContent=res.ok?'Thank you! Your reply reached Thaikkal.':'Failed '+res.status+' '+txt;
-if(res.ok){document.getElementById('rmsg').value='';document.getElementById('count').textContent=0;confetti();}
-}catch(e){status.textContent='Failed: '+e.message;}
-}
+async function sendReply(){let name=document.getElementById('rname').value.trim(),message=document.getElementById('rmsg').value.trim(),status=document.getElementById('status');if(!name||!message){status.textContent='Please enter your name and message';return;}status.textContent='Sending...';try{let res=await fetch(SUPABASE_URL+'/rest/v1/replies',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({name:name,message:message})});let txt=await res.text();status.textContent=res.ok?'Thank you! Your reply reached Thaikkal.':'Failed '+res.status+' '+txt;if(res.ok){document.getElementById('rmsg').value='';document.getElementById('count').textContent=0;confetti();}}catch(e){status.textContent='Failed: '+e.message;}}
+async function showInbox(){go(5);let status=document.getElementById('inboxStatus'),list=document.getElementById('inboxList');status.textContent='Loading replies...';list.innerHTML='';try{let res=await fetch(SUPABASE_URL+'/rest/v1/replies?select=name,message,created_at&order=created_at.desc',{headers:{'apikey':SUPABASE_KEY}});let data=await res.json();if(!res.ok){status.textContent='Could not load: '+JSON.stringify(data);return;}if(!data.length){status.textContent='No replies yet. Be the first to send a wish ✨';return;}status.textContent=data.length+(data.length==1?' reply':' replies');data.forEach(function(r){let card=document.createElement('div');card.className='replyCard';let name=document.createElement('b');name.textContent=r.name||'Someone';let msg=document.createElement('p');msg.textContent=r.message||'';card.appendChild(name);card.appendChild(msg);if(r.created_at){let d=document.createElement('small');d.textContent=new Date(r.created_at).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});card.appendChild(d);}list.appendChild(card);});}catch(e){status.textContent='Failed: '+e.message;}}
 async function shareSite(){let url=location.origin+location.pathname;if(navigator.share){await navigator.share({title:'Happy New Year 2027',text:'A little surprise awaits you ✨',url:url});}else{await navigator.clipboard.writeText(url);alert('Link copied');}}
 </script>
 </body></html>
+
