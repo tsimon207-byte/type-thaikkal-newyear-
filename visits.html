@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visitors - Thaikkal House</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff;text-align:center;font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 18%,#c40000,#7a0000 48%,#2b0000);min-height:100svh}
+.wrap{max-width:430px;margin:auto;padding:40px 26px 34px}
+.small{letter-spacing:5px;font-size:14px;color:#ffe9b0}
+.script{font-family:'Great Vibes',cursive;font-weight:400;color:#ffe9b0;font-size:58px;line-height:1.1;margin:10px 0 4px}
+.year{font-family:'Playfair Display',serif;font-size:30px;color:#f2b63d;letter-spacing:6px}
+.btn{width:100%;border:0;background:linear-gradient(#ffe6a3,#f2c14e,#d99a16);color:#5d1600;padding:18px;border-radius:50px;font-size:20px;font-family:'Playfair Display',serif;font-weight:700;cursor:pointer;margin-top:20px}
+.card{background:linear-gradient(160deg,#fffdf4,#f8ecd2,#ecd9ae);color:#5b3434;border:2px solid #c99a2e;border-radius:20px;padding:18px 20px;margin:14px 0;text-align:left;box-shadow:0 18px 36px rgba(0,0,0,.55)}
+.card b{color:#8f1010;font-size:22px;font-family:'Playfair Display',serif}
+.card small{display:block;color:#9a6a00;margin-top:6px;font-size:14px}
+#status{font-size:18px;color:#ffe9b0;margin-top:18px}
+</style></head><body>
+<div class="wrap">
+<div class="small">PRIVATE VISITORS</div>
+<h1 class="script">Thaikkal House</h1>
+<div class="year">2027</div>
+<p style="font-size:19px">Who all opened your surprise</p>
+<div id="status">Loading visitors...</div>
+<div id="list"></div>
+<button class="btn" onclick="loadVisits()">Refresh</button>
+</div>
+<script>
+const SUPABASE_URL='https://kjxffcssgxkqfrsyzhef.supabase.co';
+const SUPABASE_KEY='sb_publishable_jTdvrRAEjvJvQiWDeIEqCA_Jazj3Lsk';
+async function loadVisits(){
+  let status=document.getElementById('status'),list=document.getElementById('list');
+  status.textContent='Loading visitors...';list.innerHTML='';
+  try{
+    let res=await fetch(SUPABASE_URL+'/rest/v1/visits?select=name,created_at&order=created_at.desc',{headers:{'apikey':SUPABASE_KEY}});
+    let data=await res.json();
+    if(!res.ok){status.textContent='Could not load: '+JSON.stringify(data);return;}
+    if(!data.length){status.textContent='No visitors yet';return;}
+    status.textContent=data.length+(data.length==1?' visitor':' visitors');
+    data.forEach(function(v,i){
+      let card=document.createElement('div');card.className='card';
+      let name=document.createElement('b');name.textContent=(data.length-i)+'. '+(v.name||'Someone');
+      card.appendChild(name);
+      if(v.created_at){let d=document.createElement('small');d.textContent=new Date(v.created_at).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});card.appendChild(d);}
+      list.appendChild(card);
+    });
+  }catch(e){status.textContent='Failed: '+e.message;}
+}
+loadVisits();
+</script>
+</body></html>
