@@ -2,6 +2,13 @@
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Happy New Year 2027</title>
+<meta property="og:title" content="🎁 Happy New Year 2027 ✨">
+<meta property="og:description" content="A special surprise awaits you! Tap to open your gift from Babu Simon & Family ❤️">
+<meta property="og:image" content="https://tsimon207-byte.github.io/type-thaikkal-newyear-/preview.jpg">
+<meta property="og:url" content="https://tsimon207-byte.github.io/type-thaikkal-newyear-/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7a0000">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff;text-align:center;font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 18%,#c40000,#7a0000 48%,#2b0000)}
@@ -176,6 +183,6 @@ document.getElementById('rmsg').oninput=function(e){document.getElementById('cou
 document.getElementById('toName').addEventListener('keydown',function(e){if(e.key==='Enter')startWish();});
 async function sendReply(){let name=document.getElementById('rname').value.trim(),message=document.getElementById('rmsg').value.trim(),status=document.getElementById('status');if(!name||!message){status.textContent='Please enter your name and message';return;}status.textContent='Sending...';try{let res=await fetch(SUPABASE_URL+'/rest/v1/replies',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({name:name,message:message})});let txt=await res.text();status.textContent=res.ok?'Thank you! Your reply reached Thaikkal.':'Failed '+res.status+' '+txt;if(res.ok){document.getElementById('rmsg').value='';document.getElementById('count').textContent=0;confetti();}}catch(e){status.textContent='Failed: '+e.message;}}
 async function showInbox(){go(5);let status=document.getElementById('inboxStatus'),list=document.getElementById('inboxList');status.textContent='Loading replies...';list.innerHTML='';try{let res=await fetch(SUPABASE_URL+'/rest/v1/replies?select=name,message,created_at&order=created_at.desc',{headers:{'apikey':SUPABASE_KEY}});let data=await res.json();if(!res.ok){status.textContent='Could not load: '+JSON.stringify(data);return;}if(!data.length){status.textContent='No replies yet. Be the first to send a wish ✨';return;}status.textContent=data.length+(data.length==1?' reply':' replies');data.forEach(function(r){let card=document.createElement('div');card.className='replyCard';let name=document.createElement('b');name.textContent=r.name||'Someone';let msg=document.createElement('p');msg.textContent=r.message||'';card.appendChild(name);card.appendChild(msg);if(r.created_at){let d=document.createElement('small');d.textContent=new Date(r.created_at).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});card.appendChild(d);}list.appendChild(card);});}catch(e){status.textContent='Failed: '+e.message;}}
-async function shareSite(){let url=location.origin+location.pathname;if(navigator.share){await navigator.share({title:'Happy New Year 2027',text:'A little surprise awaits you ✨',url:url});}else{await navigator.clipboard.writeText(url);alert('Link copied');}}
+async function shareSite(){let url=location.origin+location.pathname+'?v=20';if(navigator.share){await navigator.share({title:'Happy New Year 2027',text:'🎁 A special surprise awaits you ✨',url:url});}else{await navigator.clipboard.writeText(url);alert('Link copied');}}
 </script>
 </body></html>
